@@ -1,0 +1,8 @@
+batch_id,agent_commit,task,emails,aggregation,label,support,tp,fp,fn,precision,recall,f1,exact_match_rate
+20261209T203028Z,31e33caef4dd5b60989848126a984e72a8a76e17,request_class,1,micro,,1,1,0,0,1.0,1.0,1.0,1
+20261209T203028Z,31e33caef4dd5b60989848126a984e72a8a76e17,request_class,1,macro,,1,,,,1.0,1.0,1.0,1
+20261209T203028Z,31e33caef4dd5b60989848126a984e72a8a76e17,request_class,1,label,PS / Custom Development,1,1,0,0,1.0,1.0,1.0,
+20261209T203028Z,31e33caef4dd5b60989848126a984e72a8a76e17,service,1,micro,,1,1,0,0,1.0,1.0,1.0,1
+20261209T203028Z,31e33caef4dd5b60989848126a984e72a8a76e17,service,1,macro,,1,,,,1.0,1.0,1.0,1
+20261209T203028Z,31e33caef4dd5b60989848126a984e72a8a76e17,service,1,label,Custom Plugin Development,1,1,0,0,1.0,1.0,1.0,
+20261209T203028Z,31e33caef4dd5b60989848126a984e72a8a76e17,service,1,no_service_diagnostic,NaN,0,0,0,0,0.0,0.0,0.0,
