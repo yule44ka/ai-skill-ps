@@ -43,9 +43,10 @@ def verified_url(url: str, opened: set[str], *, official: bool) -> bool:
 
 
 class CodexRun(Run):
-    def __init__(self, path: Path, api_key: str):
+    def __init__(self, path: Path, api_key: str, *, draft_only: bool = False):
         super().__init__(path)
         self.api_key = api_key
+        self.draft_only = draft_only
         self.executable = shutil.which("codex")
         if self.executable is None:
             raise OSError("Install the Codex CLI and make sure codex is on PATH.")
@@ -57,7 +58,7 @@ class CodexRun(Run):
 
     def stage(self, name, operation):
         result = super().stage(name, operation)
-        if name == "classification":
+        if name == "classification" and not self.draft_only:
             print(f"Request class: {result['request_class']}", flush=True)
             print(f"PS service: {result['ps_service']}", flush=True)
         return result

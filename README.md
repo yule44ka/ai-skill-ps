@@ -154,17 +154,17 @@ Codex app and terminal login keep their existing authentication and quota.
 These runs use API billing. See [Codex authentication for automation](https://developers.openai.com/codex/noninteractive#authenticate-in-automation).
 
 ```bash
-.venv-llamaindex/bin/python -m ps_agent --codex /path/to/email.txt
+.venv-llamaindex/bin/python -m ps_agent --codex-pure /path/to/email.txt
 ```
 
 Use `-` for standard input. The existing `--subject` and `--company` options
-also work with `--codex`. The latter accepts a public company name or bare
+also work with `--codex-pure`. The latter accepts a public company name or bare
 domain. Codex uses live web search for public company and generic referral
 topics. If it returns no verifiable source, the runner uses the original
 agent's cited web search with the same API key. The email text is submitted to
 the OpenAI API for classification and drafting.
 
-The terminal prints the request class and service matches as soon as the
-classification file is saved. The reply appears after review and the same run
-folder holds the original and English copies, evidence, and trace. The agent
-produces a draft only.
+The terminal prints the link-free reply after review, followed by an English
+version if the reply uses another language. The runner uses a temporary
+directory for its working evidence. To inspect classification, sources, and
+review files with the original workflow, use `--codex`.
