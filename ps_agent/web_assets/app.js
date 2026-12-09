@@ -11,7 +11,6 @@ const otherLanguage = (language) => language === "original" ? "english" : "origi
 function newWorkspace() {
   return {
     runId: null,
-    method: "agent",
     phase: "idle",
     classification: null,
     metrics: null,
@@ -121,8 +120,6 @@ function updateControls() {
 
   for (const button of languageButtons) {
     const pane = button.parentElement.dataset.pane;
-    button.hidden = pane === "reply" && button.dataset.language === "english" &&
-      state.method === "skill-pure" && state.evidence?.reply_translation_status === "not_needed";
     const unavailable = pane === "incoming" && button.dataset.language === "english" &&
       state.incoming?.english === null;
     button.disabled = !ready || unavailable || (pane === "reply" && state.syncing);
@@ -241,10 +238,6 @@ function showDialog(title, rationale, sources, excerpts) {
 function renderIncoming() {
   const language = state.languages.incoming;
   const text = state.incoming[language];
-  if (state.method === "skill-pure") {
-    byId("incoming-preview").textContent = text;
-    return;
-  }
   // Saved runs predating phrase highlights still have the original insight quotes.
   const highlights = state.evidence.incoming_highlights ?? (state.evidence.insights ?? []).flatMap((insight) => {
     const quote = state.incoming.quotes.find((item) => item.id === insight.quote_id);
@@ -263,10 +256,6 @@ function renderIncoming() {
 function renderReply() {
   const language = state.languages.reply;
   const text = state.copies[language];
-  if (state.method === "skill-pure") {
-    byId("reply-preview").textContent = text;
-    return;
-  }
   const key = language === "english" ? "statement_en" : "statement";
   const statements = state.evidence.statements;
   const isGenerated = text === state.generated?.[language];
@@ -357,8 +346,7 @@ async function checkRun() {
       return;
     }
     failures = 0;
-    state.method = result.method ?? "agent";
-    methodSelect.value = state.method;
+    methodSelect.value = result.method ?? "agent";
     state.classification = result.classification;
     state.metrics = result.metrics ?? null;
     if (result.status === "complete") {

@@ -1,4 +1,4 @@
-"""Source-grounded, draft-only email workflow."""
+"""Source-grounded email drafting workflow."""
 
 import json
 import re
@@ -109,20 +109,6 @@ DRAFT_LINK_GUIDANCE = (
     "Use only customer-facing URLs present in sources, even when review feedback suggests "
     "another URL. Use an applicable sourced URL or omit the unsupported referral."
 )
-NO_REPLY_LINKS = (
-    "Use plain text in both email versions. Omit URLs, web addresses, hyperlinks, and "
-    "citations from all customer-facing fields. Keep source URLs in internal evidence. "
-    "When official guidance supports a referral, name the verified team or channel and "
-    "describe how to find it by name."
-)
-REPLY_LINK = re.compile(
-    r"\[[^\]\n]+\]\([^\n)]+\)|\b(?:[a-z][a-z0-9+.-]*://|mailto:)[^\s<>]+"
-    r"|\bwww\.[^\s<>]+"
-    r"|\b[\w.%+\-]+@[\w-]+(?:\.[\w-]+)+\b"
-    r"|(?<![\w.-])[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|edu|gov|io|dev|de|uk)\b(?![.-][\w-])"
-    r"(?:/[^\s<>]*)?",
-    re.IGNORECASE,
-)
 
 
 class ModelOutputError(ValueError):
@@ -162,8 +148,6 @@ def save_json(destination: Path, value) -> None:
 
 
 class Run:
-    draft_only = False
-
     def __init__(self, path: Path):
         self.path = path
         self.calls = []
@@ -401,22 +385,11 @@ def index_sources(search: dict) -> list[dict]:
 
 
 def write_draft(run: Run, email: str, data: dict) -> Draft:
-    link_guidance = NO_REPLY_LINKS if run.draft_only else DRAFT_LINK_GUIDANCE
     for _ in range(2):
         try:
             draft = run.structured(
-                Draft, f"{DRAFT_GUIDANCE}\n{COMMERCIAL_GUIDANCE}\n{link_guidance}", data,
+                Draft, f"{DRAFT_GUIDANCE}\n{COMMERCIAL_GUIDANCE}\n{DRAFT_LINK_GUIDANCE}", data,
             )
-            if run.draft_only:
-                localized = draft.localized
-                fields = [draft.greeting, *(item.statement for item in draft.statements)]
-                if localized:
-                    fields.extend((
-                        localized.subject or "", localized.greeting, localized.closing,
-                        *localized.statements,
-                    ))
-                if any(REPLY_LINK.search(field) for field in fields):
-                    raise ValueError("Remove all customer-facing links from both drafts.")
             check_draft(draft, email, data["sources"])
             check_localization(draft, data["reply_language"], data["preserve_subject"])
             return draft
@@ -662,17 +635,8 @@ def run_agent(
         {"url": url, "title": title, "path": template_source["path"], "kind": "template_reference"}
         for title, url in re.findall(r"\[([^\[\]\n]+)\]\((https?://[^\s)]+)\)", template)
     ]
-    if run.draft_only:
-        # Keep the original subject in research and remove links from the reply subject.
-        subject = REPLY_LINK.sub("", subject).strip()
-        if not subject or subject.lower() == "re:":
-            subject, preserve_subject = reply_subject("")
     draft_data = {
-        **request, "subject": subject, "route": route, "route_guidance": (
-            "Address the request briefly. Give one next step through a verified official "
-            "channel, if available. Avoid implying any handoff has happened."
-            if run.draft_only and route == "not_ps" else ROUTE_GUIDANCE[route]
-        ),
+        **request, "route": route, "route_guidance": ROUTE_GUIDANCE[route],
         "reply_language": reply_language, "preserve_subject": preserve_subject,
         "template": template, "classification": classification, "facts": facts,
         "company_fact_sources": fact_sources,
@@ -686,10 +650,6 @@ def run_agent(
     )
 
     def review_draft(draft: Draft) -> Review:
-        link_guidance = NO_REPLY_LINKS if run.draft_only else (
-            "Recommend a replacement URL only if its exact value appears in sources. If no "
-            "suitable URL is listed, request official web research or suggest omitting it."
-        )
         return run.structured(
             Review,
             "Review the rendered_email, which includes the actual subject and signature. "
@@ -707,7 +667,8 @@ def run_agent(
             "On the PS route, an invitation to reply to arrange a call with Professional "
             "Services specialists answers who to talk to. If a separate channel is included, "
             "verify both the channel and where the customer can find it. "
-            f"{COMMERCIAL_GUIDANCE} {link_guidance} "
+            f"{COMMERCIAL_GUIDANCE} Recommend a replacement URL only if its exact value appears "
+            "in sources. If no suitable URL is listed, request official web research or suggest omitting it. "
             "Check commercial commitments even if they appear in revision feedback. "
             "Recommend a source-supported rewrite, or suggest removing the unsupported "
             "commitment and keeping a supported next step. "

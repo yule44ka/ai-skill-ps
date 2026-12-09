@@ -33,6 +33,6 @@ if [[ ${1:-} == --with-crawler ]]; then
 fi
 
 if ! command -v codex >/dev/null; then
-    echo "Install the Codex CLI to use both Codex Skill modes." >&2
+    echo "Install the Codex CLI to use Codex Skill." >&2
 fi
 echo "Start the app with .venv/bin/python -m ps_agent.web"

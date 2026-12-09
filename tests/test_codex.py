@@ -1,52 +1,15 @@
-import io
 import json
 import os
 import subprocess
 import tempfile
 import unittest
-from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
-from ps_agent.__main__ import main
 from ps_agent.codex import CodexRun
 
 
 class CodexRunTests(unittest.TestCase):
-    def test_draft_only_cli_prints_only_the_requested_versions_and_cleans_up(self):
-        for translated in (False, True):
-            with self.subTest(translated=translated):
-                def fake_agent(run, email, subject, company, *, preserve_subject):
-                    self.assertTrue(run.draft_only)
-                    self.assertEqual(email, "Please help with TeamCity.")
-                    self.assertEqual(subject, "Re: TeamCity")
-                    run.stage("classification", lambda: {
-                        "request_class": "Technical Support", "ps_service": "NaN",
-                    })
-                    original = "Bonjour,\n" if translated else "Hi,\n"
-                    (run.path / "final_email.txt").write_text(original, encoding="utf-8")
-                    (run.path / "final_email_en.txt").write_text("Hi,\n", encoding="utf-8")
-                    run.save("final_answer", {
-                        "reply_translation_status": "translated" if translated else "not_needed",
-                    })
-
-                with (
-                    tempfile.TemporaryDirectory() as directory,
-                    patch.dict(os.environ, {"CODEX_API_KEY": "test-key"}),
-                    patch("ps_agent.codex.shutil.which", return_value="/test/codex"),
-                    patch("ps_agent.__main__.run_agent", side_effect=fake_agent) as workflow,
-                    redirect_stdout(io.StringIO()) as stdout,
-                ):
-                    email = Path(directory) / "email.txt"
-                    email.write_text("Please help with TeamCity.", encoding="utf-8")
-                    with patch("sys.argv", [
-                        "ps_agent", "--codex-pure", "--subject", "TeamCity", str(email),
-                    ]):
-                        self.assertEqual(main(), 0)
-                    self.assertFalse(workflow.call_args.args[0].path.exists())
-                expected = "Bonjour,\n\nEnglish version\n\nHi,\n" if translated else "Hi,\n"
-                self.assertEqual(stdout.getvalue(), expected)
-
     def test_api_key_is_isolated_and_referrals_require_opened_official_urls(self):
         official = "https://www.jetbrains.com/teamcity/support/"
         lookalike = "https://jetbrains.com.example.org/support/"

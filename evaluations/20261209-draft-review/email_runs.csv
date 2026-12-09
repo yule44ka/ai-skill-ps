@@ -1,31 +1,21 @@
-backend,email_id,run_id,completed,expected_request_class,predicted_request_class,expected_ps_service,predicted_ps_service,review_status,review_passes,remaining_weak_points,notices,unaligned_email_quote_count,elapsed_seconds,estimated_cost_usd,partial_cost,links_in_drafts,draft_only_output_contract_pass
-main,01,run-0ku9ut5o,True,PS / Education,PS / Education,Productivity with IntelliJ IDEA Workshop,Productivity with IntelliJ IDEA Workshop,reviewed,1,,,0,30.083,0.00676677,False,0,
-main,02,run-fiiu192_,True,Needs Clarification,Needs Clarification,NaN,NaN,reviewed,2,,,0,30.881,0.00963904,False,0,
-main,03,run-_kje_bv8,True,Technical Support,Technical Support,NaN,NaN,reviewed,1,,,0,25.364,0.01585434,False,1,
-main,04,run-09p17aj8,True,PS / Custom Development,PS / Custom Development,Custom Plugin Development,Custom Plugin Development,reviewed,1,,,0,36.73,0.006465395,False,0,
-main,05,run-otvlzaz2,True,Consulting Partner Referral,Consulting Partner Referral,NaN,NaN,reviewed,2,,,0,46.388,0.040233685,False,1,
-main,06,run-4ug_x6mn,True,PS / Consultancy,PS / Consultancy,NaN,NaN,reviewed,1,,,0,25.596,0.00588367,False,0,
-main,07,run-ca5w2zkv,True,PS / Custom Development,PS / Custom Development,Custom Plugin Development,Custom Plugin Development,reviewed,1,,,0,29.765,0.006674445,False,0,
-main,08,run-a_xyhm74,True,PS / Deployment,PS / Deployment,TeamCity Deployment and Migration,TeamCity Deployment and Migration,reviewed,2,,,0,45.318,0.01008624,False,0,
-main,09,run-bq0qwu41,True,PS / Deployment,PS / Deployment,TeamCity Deployment and Migration,TeamCity Deployment and Migration,reviewed,2,,,0,37.277,0.00881624,False,0,
-main,10,run-4po6k2ec,True,PS / Custom Development,PS / Custom Development,AI Agents and Agentic Workflows Development,AI Agents and Agentic Workflows Development,reviewed,1,,,0,31.727,0.00682012,False,0,
-codex,01,run-bju_dcxb,True,PS / Education,PS / Education,Productivity with IntelliJ IDEA Workshop,Productivity with IntelliJ IDEA Workshop,reviewed,1,,,0,70.117,0.014239875,False,0,
-codex,02,run-onvl47mv,True,Needs Clarification,Needs Clarification,NaN,NaN,reviewed,1,,,0,58.671,0.012386625,False,0,
-codex,03,run-vxe8o1wk,True,Technical Support,Technical Support,NaN,NaN,reviewed,2,,,0,123.758,0.087593575,False,1,
-codex,04,run-t6ub1ihv,True,PS / Custom Development,PS / Custom Development,Custom Plugin Development,Custom Plugin Development,reviewed,2,,,0,109.841,0.023359025,False,0,
-codex,05,run-r88mmu6q,True,Consulting Partner Referral,Consulting Partner Referral,NaN,NaN,reviewed,1,,,0,125.262,0.06866525,False,1,
-codex,06,run-4pk425hs,True,PS / Consultancy,PS / Consultancy,NaN,Productivity with IntelliJ IDEA Workshop,reviewed,2,,,0,93.379,0.022917025,False,0,
-codex,07,run-3ewla9ku,True,PS / Custom Development,PS / Custom Development,Custom Plugin Development,Custom Plugin Development,reviewed,1,,,0,70.497,0.014413625,False,0,
-codex,08,run-h6wmknkk,True,PS / Deployment,PS / Deployment,TeamCity Deployment and Migration,TeamCity Deployment and Migration,reviewed,2,,,0,84.611,0.01965685,False,0,
-codex,09,run-wnh3u43w,True,PS / Deployment,PS / Deployment,TeamCity Deployment and Migration,TeamCity Deployment and Migration,reviewed,1,,,0,60.926,0.013346375,False,0,
-codex,10,run-03v87u93,True,PS / Custom Development,PS / Custom Development,AI Agents and Agentic Workflows Development,AI Agents and Agentic Workflows Development,reviewed,1,,,0,66.298,0.01391575,False,0,
-codex-pure,01,ps-codex-draft-8jycs209,True,PS / Education,PS / Education,Productivity with IntelliJ IDEA Workshop,Productivity with IntelliJ IDEA Workshop,reviewed,1,,,0,67.119,0.012854125,False,0,True
-codex-pure,02,ps-codex-draft-tskx3gnr,True,Needs Clarification,Needs Clarification,NaN,NaN,reviewed,1,,,0,63.847,0.012922,False,0,True
-codex-pure,03,ps-codex-draft-6b6cqt0w,True,Technical Support,Technical Support,NaN,NaN,reviewed,1,,,0,83.185,0.06896025,False,0,True
-codex-pure,04,ps-codex-draft-1bjnw4o0,True,PS / Custom Development,PS / Custom Development,Custom Plugin Development,Custom Plugin Development,reviewed,3,,,0,143.331,0.029731,False,0,True
-codex-pure,05,ps-codex-draft-5b75vi55,True,Consulting Partner Referral,Consulting Partner Referral,NaN,NaN,reviewed,1,,,0,98.507,0.089780365,False,0,True
-codex-pure,06,ps-codex-draft-3a32as30,True,PS / Consultancy,PS / Consultancy,NaN,Productivity with IntelliJ IDEA Workshop,reviewed,1,,,0,59.48,0.01289425,False,0,True
-codex-pure,07,ps-codex-draft-ammrtyi3,True,PS / Custom Development,PS / Custom Development,Custom Plugin Development,Custom Plugin Development,reviewed,1,,,0,63.166,0.012763625,False,0,True
-codex-pure,08,ps-codex-draft-v914jnal,True,PS / Deployment,PS / Deployment,TeamCity Deployment and Migration,TeamCity Deployment and Migration,reviewed,1,,,0,56.78,0.013305375,False,0,True
-codex-pure,09,ps-codex-draft-wzp2x003,True,PS / Deployment,PS / Deployment,TeamCity Deployment and Migration,TeamCity Deployment and Migration,reviewed,1,,,0,62.591,0.012764125,False,0,True
-codex-pure,10,ps-codex-draft-lualvxri,True,PS / Custom Development,PS / Custom Development,AI Agents and Agentic Workflows Development,AI Agents and Agentic Workflows Development,reviewed,1,,,0,81.026,0.014268875,False,0,True
+backend,email_id,run_id,completed,expected_request_class,predicted_request_class,expected_ps_service,predicted_ps_service,review_status,review_passes,remaining_weak_points,notices,unaligned_email_quote_count,elapsed_seconds,estimated_cost_usd,partial_cost,links_in_drafts
+main,01,run-0ku9ut5o,True,PS / Education,PS / Education,Productivity with IntelliJ IDEA Workshop,Productivity with IntelliJ IDEA Workshop,reviewed,1,,,0,30.083,0.00676677,False,0
+main,02,run-fiiu192_,True,Needs Clarification,Needs Clarification,NaN,NaN,reviewed,2,,,0,30.881,0.00963904,False,0
+main,03,run-_kje_bv8,True,Technical Support,Technical Support,NaN,NaN,reviewed,1,,,0,25.364,0.01585434,False,1
+main,04,run-09p17aj8,True,PS / Custom Development,PS / Custom Development,Custom Plugin Development,Custom Plugin Development,reviewed,1,,,0,36.73,0.006465395,False,0
+main,05,run-otvlzaz2,True,Consulting Partner Referral,Consulting Partner Referral,NaN,NaN,reviewed,2,,,0,46.388,0.040233685,False,1
+main,06,run-4ug_x6mn,True,PS / Consultancy,PS / Consultancy,NaN,NaN,reviewed,1,,,0,25.596,0.00588367,False,0
+main,07,run-ca5w2zkv,True,PS / Custom Development,PS / Custom Development,Custom Plugin Development,Custom Plugin Development,reviewed,1,,,0,29.765,0.006674445,False,0
+main,08,run-a_xyhm74,True,PS / Deployment,PS / Deployment,TeamCity Deployment and Migration,TeamCity Deployment and Migration,reviewed,2,,,0,45.318,0.01008624,False,0
+main,09,run-bq0qwu41,True,PS / Deployment,PS / Deployment,TeamCity Deployment and Migration,TeamCity Deployment and Migration,reviewed,2,,,0,37.277,0.00881624,False,0
+main,10,run-4po6k2ec,True,PS / Custom Development,PS / Custom Development,AI Agents and Agentic Workflows Development,AI Agents and Agentic Workflows Development,reviewed,1,,,0,31.727,0.00682012,False,0
+codex,01,run-bju_dcxb,True,PS / Education,PS / Education,Productivity with IntelliJ IDEA Workshop,Productivity with IntelliJ IDEA Workshop,reviewed,1,,,0,70.117,0.014239875,False,0
+codex,02,run-onvl47mv,True,Needs Clarification,Needs Clarification,NaN,NaN,reviewed,1,,,0,58.671,0.012386625,False,0
+codex,03,run-vxe8o1wk,True,Technical Support,Technical Support,NaN,NaN,reviewed,2,,,0,123.758,0.087593575,False,1
+codex,04,run-t6ub1ihv,True,PS / Custom Development,PS / Custom Development,Custom Plugin Development,Custom Plugin Development,reviewed,2,,,0,109.841,0.023359025,False,0
+codex,05,run-r88mmu6q,True,Consulting Partner Referral,Consulting Partner Referral,NaN,NaN,reviewed,1,,,0,125.262,0.06866525,False,1
+codex,06,run-4pk425hs,True,PS / Consultancy,PS / Consultancy,NaN,Productivity with IntelliJ IDEA Workshop,reviewed,2,,,0,93.379,0.022917025,False,0
+codex,07,run-3ewla9ku,True,PS / Custom Development,PS / Custom Development,Custom Plugin Development,Custom Plugin Development,reviewed,1,,,0,70.497,0.014413625,False,0
+codex,08,run-h6wmknkk,True,PS / Deployment,PS / Deployment,TeamCity Deployment and Migration,TeamCity Deployment and Migration,reviewed,2,,,0,84.611,0.01965685,False,0
+codex,09,run-wnh3u43w,True,PS / Deployment,PS / Deployment,TeamCity Deployment and Migration,TeamCity Deployment and Migration,reviewed,1,,,0,60.926,0.013346375,False,0
+codex,10,run-03v87u93,True,PS / Custom Development,PS / Custom Development,AI Agents and Agentic Workflows Development,AI Agents and Agentic Workflows Development,reviewed,1,,,0,66.298,0.01391575,False,0

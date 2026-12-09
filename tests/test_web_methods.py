@@ -85,7 +85,7 @@ class WebMethodTests(unittest.TestCase):
         self.assertEqual(status, 400)
         self.assertEqual(len(list(self.runs.iterdir())), 1)
 
-    def test_pure_method_returns_both_reply_languages_without_highlight_evidence(self):
+    def test_codex_returns_both_reply_languages_and_highlight_evidence(self):
         copies = {"original": "Bonjour,\n", "english": "Hi,\n"}
 
         def finish(run, *args, **kwargs):
@@ -105,10 +105,10 @@ class WebMethodTests(unittest.TestCase):
             run.save("11-final", {})
 
         with (
-            patch.object(web.CodexRun, "from_environment", side_effect=lambda path, **_: web.Run(path)) as skill,
+            patch.object(web.CodexRun, "from_environment", side_effect=web.Run) as skill,
             patch.object(web, "run_agent", side_effect=finish),
         ):
-            status, result = self.request("POST", "/api/runs", {"email": "Bonjour", "method": "skill-pure"})
+            status, result = self.request("POST", "/api/runs", {"email": "Bonjour", "method": "skill"})
             self.assertEqual(status, 202)
             path = self.runs / result["run_id"]
             deadline = time.monotonic() + 5
@@ -117,15 +117,15 @@ class WebMethodTests(unittest.TestCase):
                 if saved["status"] != "generating" or time.monotonic() >= deadline:
                     break
                 time.sleep(0.01)
-            skill.assert_called_once_with(path, draft_only=True)
+            skill.assert_called_once_with(path)
 
         self.assertEqual(status, 200)
         self.assertEqual(saved["status"], "complete")
-        self.assertEqual(saved["method"], "skill-pure")
+        self.assertEqual(saved["method"], "skill")
         self.assertEqual(saved["reply"]["copies"], copies)
-        self.assertEqual(saved["incoming"]["quotes"], [])
-        self.assertNotIn("statements", saved["evidence"])
-        self.assertNotIn("incoming_highlights", saved["evidence"])
+        self.assertEqual(saved["incoming"]["quotes"], [{"quote": "Bonjour"}])
+        self.assertEqual(saved["evidence"]["statements"], [{"highlight": "Bonjour"}])
+        self.assertEqual(saved["evidence"]["incoming_highlights"], ["Bonjour"])
 
 
 if __name__ == "__main__":

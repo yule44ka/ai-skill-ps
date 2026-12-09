@@ -32,7 +32,7 @@ STATIC_FILES = {
 }
 RUN_ROUTE = re.compile(r"/api/runs/(run-[a-zA-Z0-9_]+)(/sync)?")
 MAX_REQUEST_BYTES = 256_000
-GENERATION_METHODS = ("agent", "skill", "skill-pure")
+GENERATION_METHODS = ("agent", "skill")
 CONTACT_REFERENCE = re.compile(r"https?://[^\s<>\])]+|[\w.%+\-]+@[\w.\-]+\.[a-zA-Z]{2,}")
 
 
@@ -55,14 +55,13 @@ def artifact(path: Path, stage: str):
 
 def generation_method(path: Path) -> str:
     metadata = path / "generation_method.json"
-    return read_json(metadata)["method"] if metadata.exists() else "agent"
+    # Older metadata may include a variant suffix after the backend name.
+    method = read_json(metadata)["method"].partition("-")[0] if metadata.exists() else "agent"
+    return method if method in GENERATION_METHODS else "agent"
 
 
 def create_run(path: Path) -> Run:
-    method = generation_method(path)
-    if method == "skill-pure":
-        return CodexRun.from_environment(path, draft_only=True)
-    return CodexRun.from_environment(path) if method == "skill" else Run(path)
+    return CodexRun.from_environment(path) if generation_method(path) == "skill" else Run(path)
 
 
 def draft_copies(path: Path) -> dict:
@@ -229,22 +228,16 @@ class Handler(BaseHTTPRequestHandler):
             }
         alignment = artifact(path, "initial-email-alignment") or artifact(path, "original-email-alignment")
         english_file = alignment["english_file"]
-        draft_only = details["method"] == "skill-pure"
-        evidence = read_json(path / "final_answer.json")
-        if draft_only:
-            evidence = {key: evidence[key] for key in (
-                "reply_language", "reply_translation_status", "remaining_weak_points", "notices",
-            )}
         return {
             "status": "complete", **details,
             "incoming": {
                 "language": alignment["message_language"],
                 "original": read_email(path / alignment["original_file"]),
                 "english": read_email(path / english_file) if english_file else None,
-                "quotes": [] if draft_only else alignment["quotes"],
+                "quotes": alignment["quotes"],
             },
             "reply": draft_copies(path),
-            "evidence": evidence,
+            "evidence": read_json(path / "final_answer.json"),
         }
 
     def do_GET(self) -> None:
@@ -295,7 +288,7 @@ class Handler(BaseHTTPRequestHandler):
                 return
             method = body.get("method", "agent")
             if method not in GENERATION_METHODS:
-                self.send_json(400, {"error": "Choose Agent, Codex Skill, or Codex Skill (Draft Only)."})
+                self.send_json(400, {"error": "Choose Agent or Codex Skill."})
                 return
             run = new_run_path()
             save_json(run / "generation_method.json", {"method": method})
