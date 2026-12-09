@@ -6,6 +6,10 @@
 
 Use the [annotation guide](email-labels.md) when labeling requests in the [email dataset](email_dataset.csv).
 
+## Email replies
+
+Use the [first-response email templates](email-templates.md) to draft replies to incoming requests.
+
 ## Set up the crawler
 
 On macOS or Linux with Python 3.9 or later:
