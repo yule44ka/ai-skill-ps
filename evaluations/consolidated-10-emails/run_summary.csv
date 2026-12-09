@@ -1,0 +1,2 @@
+evaluation_id,evaluation_method,dataset,dataset_sha256,input_field,model,reasoning_effort,baseline_batch_id,baseline_runs_selected,retry_batch_id,retry_email_id,retry_runs_selected,runs,completed_runs,failed_runs,classified_runs,mean_elapsed_seconds,mean_estimated_cost_usd,total_estimated_cost_usd
+consolidated-10-emails,Select one completed run per email,email_dataset.csv,2196fc3662558b69e8e9ce733d9aa4a2c839b38cfc967c60334fcc7ef9bc552c,message_text,gpt-6-luna,medium,20261209T202252Z,9,20261209T203028Z,04,1,10,10,0,10,36.0948,0.011623915,0.116239150
