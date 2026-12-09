@@ -11,8 +11,17 @@
   <main>
     <header class="workspace-header">
       <h1>Email Reply Assistant</h1>
-      <button id="generate" class="primary" type="button" disabled>Generate reply <span aria-hidden="true">→</span></button>
-      <button id="reset" type="button" hidden>Start over</button>
+      <div class="workspace-actions">
+        <label class="method-control" for="generation-method">Method
+          <select id="generation-method">
+            <option value="agent">Agent</option>
+            <option value="skill">Codex Skill</option>
+            <option value="skill-pure">Codex Skill (Draft Only)</option>
+          </select>
+        </label>
+        <button id="generate" class="primary" type="button" disabled>Generate reply <span aria-hidden="true">→</span></button>
+        <button id="reset" type="button" hidden>Start over</button>
+      </div>
     </header>
 
     <section class="classification" aria-label="Classification and run metrics">

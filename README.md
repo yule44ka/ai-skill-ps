@@ -64,13 +64,18 @@ To use the browser interface, run the local server from the repository root.
 .venv-llamaindex/bin/python -m ps_agent.web
 ```
 
-Open [the email reply interface](http://127.0.0.1:8765), paste the incoming email,
-and select **Generate reply**. The incoming email is locked for the run. The
-request class and service matches appear as soon as the agent saves them, before
-the draft is ready. Both panes have **Original** and **English** switches. The agent
-highlights a few short, non-overlapping phrases. Select one to read its explanation
-and sources. When public research confirms a company mentioned in the email, its
-highlight can include a brief company description and a link to the source.
+Open [the email reply interface](http://127.0.0.1:8765) and paste the incoming
+email. Choose **Agent**, **Codex Skill**, or **Codex Skill (Draft Only)**, then
+select **Generate reply**. The interface saves the method with the run and
+uses it when syncing translations. For both Codex methods, see
+[Run the Codex email skill](#run-the-codex-email-skill).
+
+The incoming email is locked for the run. The request class and service matches
+appear as soon as the workflow saves them, before the draft is ready. The
+**Original** and **English** switches show the available language versions.
+**Agent** and **Codex Skill** highlight selected phrases with explanations and
+sources. **Codex Skill (Draft Only)** shows plain text in both panes and
+produces a link-free reply, with an English reply switch for non-English drafts.
 Language detection uses the current request. When it is in English, both views
 reuse the source text and the same reply without a translation call. Quoted
 history and signatures do not change the language of the current request.
@@ -138,3 +143,33 @@ Each run writes to a new Git-ignored directory under `.ps-agent-runs/`.
   may contain customer details. The agent produces drafts only.
 
 Run the agent tests with `.venv-llamaindex/bin/python -m unittest discover -s tests`.
+
+## Run the Codex email skill
+
+The [Professional Services email skill](.agents/skills/professional-services-email/SKILL.md)
+uses the same local knowledge base, labels, routing, email templates, and review
+stages. Both the browser and terminal use the Codex CLI with GPT-6 Luna and
+medium reasoning. Install the agent's Python dependencies as above and make
+sure `codex` is on your PATH. Use a current CLI with support for `codex exec --ephemeral`.
+
+Set `CODEX_API_KEY` or `OPENAI_API_KEY` in your environment or in the repository's
+Git-ignored `.env`. You can reuse an existing local key file with `--env-file`.
+The runner supplies the key only to its isolated Codex processes. Your regular
+Codex app and terminal login keep their existing authentication and quota.
+These runs use API billing. See [Codex authentication for automation](https://developers.openai.com/codex/noninteractive#authenticate-in-automation).
+
+```bash
+.venv-llamaindex/bin/python -m ps_agent --codex-pure /path/to/email.txt
+```
+
+Use `-` for standard input. The existing `--subject` and `--company` options
+also work with `--codex-pure`. The latter accepts a public company name or bare
+domain. Codex uses live web search for public company and generic referral
+topics. If it returns no verifiable source, the runner uses the original
+agent's cited web search with the same API key. The email text is submitted to
+the OpenAI API for classification and drafting.
+
+The terminal prints the link-free reply after review, followed by an English
+version if the reply uses another language. The runner uses a temporary
+directory for its working evidence. To inspect classification, sources, and
+review files with the original workflow, use `--codex`.

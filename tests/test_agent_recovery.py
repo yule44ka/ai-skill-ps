@@ -12,8 +12,8 @@ from pydantic import ValidationError
 from ps_agent.agent import DraftValidationError, ModelOutputError, Run, run_agent
 from ps_agent.knowledge import SNAPSHOT
 from ps_agent.models import (
-    Assessment, Draft, EmailTranslation, Insight, ResearchPlan, Review, Statement, assessment_schema,
-    quote_location,
+    Assessment, Draft, EmailTranslation, Insight, LocalizedDraft, ResearchPlan, Review, Statement,
+    assessment_schema, quote_location,
 )
 
 EMAIL = "Our existing TeamCity builds fail after an upgrade."
@@ -151,6 +151,39 @@ class DraftRecoveryTest(unittest.TestCase):
         self.assertEqual(evidence["review_status"], "reviewed")
         self.assertEqual(evidence["statements"][0]["sources"][0]["url"], TEMPLATE_URL)
 
+    def test_draft_only_keeps_evidence_and_rejects_a_link_in_the_localized_revision(self):
+        first_draft = FIRST_DRAFT.model_copy(update={
+            "statements": [FIRST_DRAFT.statements[0].model_copy(update={
+                "statement": "Please contact TeamCity Support.",
+                "source_urls": [TEMPLATE_URL],
+            })],
+            "localized": LocalizedDraft(
+                subject=None, greeting="Bonjour,",
+                statements=["Veuillez contacter l’assistance TeamCity."], closing="Cordialement,",
+            ),
+        })
+        revised = first_draft.model_copy(update={
+            "localized": first_draft.localized.model_copy(update={
+                "statements": ["Veuillez consulter [l’assistance TeamCity](/support)."],
+            }),
+        })
+        run = FixtureRun(
+            self.path, first_draft=first_draft, review=REVISE, revised_draft=revised,
+            message_language="French", reply_language="French",
+        )
+        run.draft_only = True
+        run_agent(run, EMAIL, f"Re: TeamCity {TEMPLATE_URL}", None)
+
+        original = (self.path / "final_email.txt").read_text(encoding="utf-8")
+        english = (self.path / "final_email_en.txt").read_text(encoding="utf-8")
+        self.assertIn("Subject: Re: TeamCity\n", original)
+        self.assertNotIn(TEMPLATE_URL, english)
+        self.assertIn("Veuillez contacter l’assistance TeamCity.", original)
+        self.assertIn("Please contact TeamCity Support.", english)
+        self.assertEqual(run.attempted_repairs, 1)
+        evidence = json.loads((self.path / "final_answer.json").read_text(encoding="utf-8"))
+        self.assertEqual(evidence["statements"][0]["sources"][0]["url"], TEMPLATE_URL)
+
     def test_rejected_revision_retains_first_draft_and_review(self):
         evidence = self.run_fixture(review=REVISE, revised_draft=support_reply(UNLISTED_URL))
         self.assertEqual(evidence["review_status"], "needs_human_review")
@@ -169,6 +202,42 @@ class DraftRecoveryTest(unittest.TestCase):
         )
         self.assertEqual(evidence["review_status"], "needs_human_review")
         self.assertIn(TEMPLATE_URL, evidence["statements"][0]["statement"])
+
+    def test_second_revision_uses_latest_review_feedback(self):
+        unsupported = Draft(greeting="Hi,", statements=[
+            Statement(
+                statement="We will send a quote and payment instructions after scoping.",
+                email_quotes=[EMAIL],
+                rationale="Respond to the commercial inquiry.",
+                source_urls=[],
+            )
+        ])
+        commercial_review = REVISE.model_copy(update={
+            "weak_points": ["Remove the unsupported promise about quote and payment timing."],
+        })
+        revisions = iter((unsupported, support_reply(TEMPLATE_URL)))
+        reviews = iter((REVISE, commercial_review, REVIEWED))
+        run = FixtureRun(self.path)
+        structured = run.structured
+
+        def respond(output, instruction, data, **kwargs):
+            if output is Draft and "review_feedback" in data:
+                revised = next(revisions)
+                if revised is not unsupported:
+                    self.assertEqual(data["review_feedback"], commercial_review.weak_points)
+                    self.assertEqual(data["previous_draft"], unsupported.model_dump())
+                return revised
+            if output is Review:
+                return next(reviews)
+            return structured(output, instruction, data, **kwargs)
+
+        with patch.object(run, "structured", side_effect=respond):
+            run_agent(run, EMAIL, "Re: TeamCity", None)
+
+        evidence = json.loads((self.path / "final_answer.json").read_text(encoding="utf-8"))
+        self.assertEqual(evidence["review_status"], "reviewed")
+        self.assertEqual(evidence["remaining_weak_points"], [])
+        self.assertEqual(evidence["statements"][0]["statement"], support_reply(TEMPLATE_URL).statements[0].statement)
 
     def test_translation_failure_keeps_original_evidence_and_both_replies(self):
         evidence = self.run_fixture(translation_error=True)

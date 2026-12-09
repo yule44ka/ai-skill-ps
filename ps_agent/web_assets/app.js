@@ -3,6 +3,7 @@
 const byId = (id) => document.getElementById(id);
 const incomingText = byId("incoming-text");
 const replyText = byId("reply-text");
+const methodSelect = byId("generation-method");
 const dialog = byId("evidence-dialog");
 const languageButtons = [...document.querySelectorAll("[data-language]")];
 const otherLanguage = (language) => language === "original" ? "english" : "original";
@@ -10,6 +11,7 @@ const otherLanguage = (language) => language === "original" ? "english" : "origi
 function newWorkspace() {
   return {
     runId: null,
+    method: "agent",
     phase: "idle",
     classification: null,
     metrics: null,
@@ -109,6 +111,7 @@ function updateControls() {
   const languageName = language === "english" ? "English" : state.evidence?.reply_language;
   caption.textContent = isDirty(language) ? languageName + " · Unsynced edits" : languageName ?? "";
 
+  methodSelect.disabled = pending || ready;
   byId("generate").hidden = ready;
   byId("generate").disabled = pending || !incomingText.value.trim();
   byId("reset").hidden = !ready;
@@ -118,6 +121,8 @@ function updateControls() {
 
   for (const button of languageButtons) {
     const pane = button.parentElement.dataset.pane;
+    button.hidden = pane === "reply" && button.dataset.language === "english" &&
+      state.method === "skill-pure" && state.evidence?.reply_translation_status === "not_needed";
     const unavailable = pane === "incoming" && button.dataset.language === "english" &&
       state.incoming?.english === null;
     button.disabled = !ready || unavailable || (pane === "reply" && state.syncing);
@@ -236,6 +241,10 @@ function showDialog(title, rationale, sources, excerpts) {
 function renderIncoming() {
   const language = state.languages.incoming;
   const text = state.incoming[language];
+  if (state.method === "skill-pure") {
+    byId("incoming-preview").textContent = text;
+    return;
+  }
   // Saved runs predating phrase highlights still have the original insight quotes.
   const highlights = state.evidence.incoming_highlights ?? (state.evidence.insights ?? []).flatMap((insight) => {
     const quote = state.incoming.quotes.find((item) => item.id === insight.quote_id);
@@ -254,6 +263,10 @@ function renderIncoming() {
 function renderReply() {
   const language = state.languages.reply;
   const text = state.copies[language];
+  if (state.method === "skill-pure") {
+    byId("reply-preview").textContent = text;
+    return;
+  }
   const key = language === "english" ? "statement_en" : "statement";
   const statements = state.evidence.statements;
   const isGenerated = text === state.generated?.[language];
@@ -344,6 +357,8 @@ async function checkRun() {
       return;
     }
     failures = 0;
+    state.method = result.method ?? "agent";
+    methodSelect.value = state.method;
     state.classification = result.classification;
     state.metrics = result.metrics ?? null;
     if (result.status === "complete") {
@@ -369,7 +384,10 @@ async function generate() {
   status("Analyzing and classifying email…");
   updateControls();
   try {
-    const result = await api("/api/runs", { email: incomingText.value });
+    const result = await api("/api/runs", {
+      email: incomingText.value,
+      method: methodSelect.value,
+    });
     state.runId = result.run_id;
     rememberRun(state.runId);
     updateControls();

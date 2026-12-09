@@ -1,0 +1,33 @@
+backend,task,aggregation,label,support,tp,fp,fn,precision,recall,f1
+main,request_class,micro,,10,10,0,0,1.0,1.0,1.0
+main,request_class,label,Consulting Partner Referral,1,1,0,0,1.0,1.0,1.0
+main,request_class,label,Needs Clarification,1,1,0,0,1.0,1.0,1.0
+main,request_class,label,PS / Consultancy,1,1,0,0,1.0,1.0,1.0
+main,request_class,label,PS / Custom Development,3,3,0,0,1.0,1.0,1.0
+main,request_class,label,PS / Deployment,2,2,0,0,1.0,1.0,1.0
+main,request_class,label,PS / Education,1,1,0,0,1.0,1.0,1.0
+main,request_class,label,Technical Support,1,1,0,0,1.0,1.0,1.0
+main,request_class,macro,,10,,,,1.0,1.0,1.0
+main,service,micro,,6,6,0,0,1.0,1.0,1.0
+main,service,label,AI Agents and Agentic Workflows Development,1,1,0,0,1.0,1.0,1.0
+main,service,label,Custom Plugin Development,2,2,0,0,1.0,1.0,1.0
+main,service,label,Productivity with IntelliJ IDEA Workshop,1,1,0,0,1.0,1.0,1.0
+main,service,label,TeamCity Deployment and Migration,2,2,0,0,1.0,1.0,1.0
+main,service,macro,,6,,,,1.0,1.0,1.0
+main,service,no_service_diagnostic,NaN,4,4,0,0,1.0,1.0,1.0
+codex,request_class,micro,,10,10,0,0,1.0,1.0,1.0
+codex,request_class,label,Consulting Partner Referral,1,1,0,0,1.0,1.0,1.0
+codex,request_class,label,Needs Clarification,1,1,0,0,1.0,1.0,1.0
+codex,request_class,label,PS / Consultancy,1,1,0,0,1.0,1.0,1.0
+codex,request_class,label,PS / Custom Development,3,3,0,0,1.0,1.0,1.0
+codex,request_class,label,PS / Deployment,2,2,0,0,1.0,1.0,1.0
+codex,request_class,label,PS / Education,1,1,0,0,1.0,1.0,1.0
+codex,request_class,label,Technical Support,1,1,0,0,1.0,1.0,1.0
+codex,request_class,macro,,10,,,,1.0,1.0,1.0
+codex,service,micro,,6,6,0,0,1.0,1.0,1.0
+codex,service,label,AI Agents and Agentic Workflows Development,1,1,0,0,1.0,1.0,1.0
+codex,service,label,Custom Plugin Development,2,2,0,0,1.0,1.0,1.0
+codex,service,label,Productivity with IntelliJ IDEA Workshop,1,1,0,0,1.0,1.0,1.0
+codex,service,label,TeamCity Deployment and Migration,2,2,0,0,1.0,1.0,1.0
+codex,service,macro,,6,,,,1.0,1.0,1.0
+codex,service,no_service_diagnostic,NaN,4,4,0,0,1.0,1.0,1.0

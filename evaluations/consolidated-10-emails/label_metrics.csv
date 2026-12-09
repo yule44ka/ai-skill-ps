@@ -1,17 +1,17 @@
 evaluation_id,task,emails,aggregation,label,support,tp,fp,fn,precision,recall,f1,exact_match_rate
-consolidated-10-emails,request_class,10,micro,,10,9,1,1,0.9,0.9,0.9,0.9
-consolidated-10-emails,request_class,10,macro,,10,,,,0.8571428571428571,0.7857142857142857,0.8095238095238095,0.9
-consolidated-10-emails,request_class,10,label,Consulting Partner Referral,0,0,1,0,0.0,0.0,0.0,
+consolidated-10-emails,request_class,10,micro,,10,10,0,0,1.0,1.0,1.0,1.0
+consolidated-10-emails,request_class,10,macro,,10,,,,1.0,1.0,1.0,1.0
+consolidated-10-emails,request_class,10,label,Consulting Partner Referral,1,1,0,0,1.0,1.0,1.0,
 consolidated-10-emails,request_class,10,label,Needs Clarification,1,1,0,0,1.0,1.0,1.0,
 consolidated-10-emails,request_class,10,label,PS / Consultancy,1,1,0,0,1.0,1.0,1.0,
 consolidated-10-emails,request_class,10,label,PS / Custom Development,3,3,0,0,1.0,1.0,1.0,
 consolidated-10-emails,request_class,10,label,PS / Deployment,2,2,0,0,1.0,1.0,1.0,
 consolidated-10-emails,request_class,10,label,PS / Education,1,1,0,0,1.0,1.0,1.0,
-consolidated-10-emails,request_class,10,label,Technical Support,2,1,0,1,1.0,0.5,0.6666666666666666,
-consolidated-10-emails,service,10,micro,,7,6,0,1,1.0,0.8571428571428571,0.9230769230769231,0.9
-consolidated-10-emails,service,10,macro,,7,,,,1.0,0.9166666666666666,0.95,0.9
+consolidated-10-emails,request_class,10,label,Technical Support,1,1,0,0,1.0,1.0,1.0,
+consolidated-10-emails,service,10,micro,,6,6,0,0,1.0,1.0,1.0,1.0
+consolidated-10-emails,service,10,macro,,6,,,,1.0,1.0,1.0,1.0
 consolidated-10-emails,service,10,label,AI Agents and Agentic Workflows Development,1,1,0,0,1.0,1.0,1.0,
 consolidated-10-emails,service,10,label,Custom Plugin Development,2,2,0,0,1.0,1.0,1.0,
 consolidated-10-emails,service,10,label,Productivity with IntelliJ IDEA Workshop,1,1,0,0,1.0,1.0,1.0,
-consolidated-10-emails,service,10,label,TeamCity Deployment and Migration,3,2,0,1,1.0,0.6666666666666666,0.8,
-consolidated-10-emails,service,10,no_service_diagnostic,NaN,3,3,1,0,0.75,1.0,0.8571428571428571,
+consolidated-10-emails,service,10,label,TeamCity Deployment and Migration,2,2,0,0,1.0,1.0,1.0,
+consolidated-10-emails,service,10,no_service_diagnostic,NaN,4,4,0,0,1.0,1.0,1.0,
