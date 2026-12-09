@@ -86,13 +86,24 @@ class ReplyTranslation(Output):
 
 
 def quote_location(quote: str, email: str) -> dict:
-    offset = email.find(quote)
-    if not quote.strip() or offset < 0:
+    if not quote.strip():
         raise ValueError(f"Quote is missing from the source text: {quote!r}")
-    location = {"quote": quote}
-    if email.find(quote, offset + 1) < 0:
-        location.update(start_offset=offset, end_offset=offset + len(quote))
-    return location
+    offset = email.find(quote)
+    if offset >= 0:
+        location = {"quote": quote}
+        if email.find(quote, offset + 1) < 0:
+            location.update(start_offset=offset, end_offset=offset + len(quote))
+        return location
+
+    # Models may flatten hard line breaks. Recover the exact source slice only
+    # when the whitespace-insensitive match identifies a single occurrence.
+    pattern = re.compile(r"\s+".join(re.escape(part) for part in quote.split()))
+    match = pattern.search(email)
+    if match is None:
+        raise ValueError(f"Quote is missing from the source text: {quote!r}")
+    if pattern.search(email, match.start() + 1) is not None:
+        raise ValueError(f"Quote matches multiple locations in the source text: {quote!r}")
+    return {"quote": match[0], "start_offset": match.start(), "end_offset": match.end()}
 
 
 def check_sources(urls: list[str], sources: list[dict]) -> None:
@@ -103,8 +114,7 @@ def check_sources(urls: list[str], sources: list[dict]) -> None:
 
 def check_draft(draft: Draft, email: str, sources: list[dict]) -> None:
     for item in draft.statements:
-        for quote in item.email_quotes:
-            quote_location(quote, email)
+        item.email_quotes = [quote_location(quote, email)["quote"] for quote in item.email_quotes]
         check_sources(item.source_urls, sources)
         for url in re.findall(r"https?://[^\s<>\])]+", item.statement):
             # Collected URLs can contain query strings and end with slashes.

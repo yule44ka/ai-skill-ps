@@ -13,6 +13,7 @@ from ps_agent.agent import DraftValidationError, ModelOutputError, Run, run_agen
 from ps_agent.knowledge import SNAPSHOT
 from ps_agent.models import (
     Assessment, Draft, EmailTranslation, Insight, ResearchPlan, Review, Statement, assessment_schema,
+    quote_location,
 )
 
 EMAIL = "Our existing TeamCity builds fail after an upgrade."
@@ -233,6 +234,22 @@ class DraftRecoveryTest(unittest.TestCase):
         self.assertIn("Structured email facts were unavailable. The reply used the original email.",
                       evidence["notices"])
         self.assertTrue((self.path / "final_email.txt").is_file())
+
+    def test_draft_evidence_preserves_the_original_line_break(self):
+        email = "Hello,\nOur existing TeamCity builds\nfail after an upgrade."
+        run = FixtureRun(self.path, first_draft=FIRST_DRAFT.model_copy(deep=True))
+        run_agent(run, email, "Re: TeamCity", None)
+        evidence = json.loads((self.path / "final_answer.json").read_text(encoding="utf-8"))
+        quote = evidence["statements"][0]["email_evidence"][0]
+        self.assertEqual(quote["quote"], "Our existing TeamCity builds\nfail after an upgrade.")
+        self.assertEqual(quote["quote"], email[quote["start_offset"]:quote["end_offset"]])
+        self.assertEqual(run.attempted_repairs, 0)
+
+    def test_mismatched_or_ambiguous_evidence_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "missing from the source text"):
+            quote_location("builds pass", "builds\nfail")
+        with self.assertRaisesRegex(ValueError, "multiple locations"):
+            quote_location("builds fail", "builds\nfail, builds\t fail")
 
     def test_english_message_skips_translation_and_uses_one_reply(self):
         run = FixtureRun(self.path, message_language="en_GB", reply_language="French")
