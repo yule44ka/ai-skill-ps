@@ -4,7 +4,7 @@
 
 This local app uses GPT-6 Luna and an indexed JetBrains knowledge base to classify customer emails, match them to Professional Services, and draft first replies in the sender's language. One interface lets you switch between Agent, Codex Skill, and Codex Skill (Draft Only). [Set up and launch the app](#setup-and-launch).
 
-I would choose **Agent** because I can customize its retrieval, routing, and review stages directly in Python. On the 10 hand-labeled test emails, Agent averaged **33.9 seconds per email** and cost an estimated **$0.117 for the full batch**. Compared with the two Codex modes, that saved about **44–52 seconds per email** and **58–60% in estimated API costs**. Agent also matched the full service set on all 10 emails. [Evaluation results](#evaluation).
+I chose **Agent** as the default. It had the best service-matching accuracy (**10/10**), the fastest average run (**33.9 seconds per email**), and the lowest estimated API cost (**$0.117 for the 10-email batch**). I can also customize its retrieval, routing, and review stages directly in Python. [Evaluation results](#evaluation).
 
 ## Dataset and knowledge base
 
@@ -88,6 +88,8 @@ In the [latest recorded comparison](evaluations/20261209-draft-review/README.md)
 | Link-free CLI output check | — | — | 10/10 |
 
 Both Codex modes selected the IntelliJ IDEA workshop for email 06, which asked for a broader development-process audit and was labeled with no specific service. Self-review measures the workflow's own review outcome. The accuracy, timing, and cost figures describe this batch of 10 examples. Costs are estimates from recorded tokens and web-search calls.
+
+I built **Codex Skill (Draft Only)** because I suspected that finding and verifying links for the reply might add time and API cost to the original Codex Skill. The draft-only mode averaged **8.4 seconds less per email** and cost **about $0.01 less across the batch**. The modes also differed in their draft and review behavior. Isolating the effect of links would require a comparison that changes only the link requirement.
 
 [Per-email results](evaluations/20261209-draft-review/email_runs.csv) · [Run summary](evaluations/20261209-draft-review/run_summary.csv) · [Earlier comparisons](evaluations/)
 
