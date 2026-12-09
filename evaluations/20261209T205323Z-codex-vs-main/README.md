@@ -1,7 +1,7 @@
 # Codex skill and main agent evaluation
 
 This paired batch ran all ten labeled emails once per backend. Both used the same
-[dataset](../../email_dataset.csv), the original `message_text` input, the same
+[dataset](../../data/email/email_dataset.csv), the original `message_text` input, the same
 knowledge snapshot, and GPT-6 Luna at medium reasoning. Each backend had three
 workers and the batches overlapped. `main` used the checked-out version, including
 its local hard-line-break quote recovery patch. `codex-skill` used the checked-out

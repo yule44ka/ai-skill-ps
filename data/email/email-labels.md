@@ -1,6 +1,6 @@
 # Email request annotation guide
 
-For each reviewed email, record one `request_class` for the sender's primary request and list all matching Professional Services offerings in `ps_service`. Use the exact English values below. The class names are dataset labels. The service names come from the [service catalog snapshot](data/professional-services/README.md).
+For each reviewed email, record one `request_class` for the sender's primary request and list all matching Professional Services offerings in `ps_service`. Use the exact English values below. The class names are dataset labels. The service names come from the [service catalog snapshot](../professional-services/README.md).
 
 ## Request classes
 
@@ -33,15 +33,15 @@ For each reviewed email, record one `request_class` for the sender's primary req
 
 Use the service page title across all delivery variants. For example, advice on planning a TeamCity migration and hands-on migration assistance share a service name. Their request classes are `PS / Consultancy` and `PS / Deployment`, respectively.
 
-- [Professional Services Access Pass](data/professional-services/services/access-pass/README.md)
-- [AI Agents and Agentic Workflows Development](data/professional-services/services/ai-agents/README.md)
-- [AI-Powered Development in JetBrains IDEs](data/professional-services/services/ai-powered-development/README.md)
-- [Custom Plugin Development](data/professional-services/services/custom-plugin-development/README.md)
-- [IDE Services Installation Support](data/professional-services/services/ide-services-installation/README.md)
-- [Productivity with IntelliJ IDEA Workshop](data/professional-services/services/intellij-idea-training/README.md)
-- [Kotlin Multiplatform Consulting](data/professional-services/services/kotlin-multiplatform-consulting/README.md)
-- [MPS Consulting](data/professional-services/services/mps-consulting/README.md)
-- [TeamCity Deployment and Migration](data/professional-services/services/teamcity-deployment-and-migration/README.md)
+- [Professional Services Access Pass](../professional-services/services/access-pass/README.md)
+- [AI Agents and Agentic Workflows Development](../professional-services/services/ai-agents/README.md)
+- [AI-Powered Development in JetBrains IDEs](../professional-services/services/ai-powered-development/README.md)
+- [Custom Plugin Development](../professional-services/services/custom-plugin-development/README.md)
+- [IDE Services Installation Support](../professional-services/services/ide-services-installation/README.md)
+- [Productivity with IntelliJ IDEA Workshop](../professional-services/services/intellij-idea-training/README.md)
+- [Kotlin Multiplatform Consulting](../professional-services/services/kotlin-multiplatform-consulting/README.md)
+- [MPS Consulting](../professional-services/services/mps-consulting/README.md)
+- [TeamCity Deployment and Migration](../professional-services/services/teamcity-deployment-and-migration/README.md)
 
 ## Recording decisions
 

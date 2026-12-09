@@ -36,7 +36,7 @@ Self-review passed on these two drafts despite the service-label mismatch.
 ## Method
 
 The final batch ran each mode once on all ten original `message_text` values
-from the [dataset](../../email_dataset.csv). All three modes used the same
+from the [dataset](../../data/email/email_dataset.csv). All three modes used the same
 `codex-skill` working tree, knowledge snapshot, and GPT-6 Luna at medium
 reasoning, with up to four workers per mode. The run summaries record the
 baseline commit and a hash of the shared runner and workflow sources.

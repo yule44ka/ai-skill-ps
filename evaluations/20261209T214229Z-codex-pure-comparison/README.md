@@ -54,7 +54,7 @@ original email after structured fact extraction failed.
 ## Method
 
 The live batch ran `--codex-pure` on all ten original `message_text` values
-from the [labeled dataset](../../email_dataset.csv), using the same knowledge
+from the [labeled dataset](../../data/email/email_dataset.csv), using the same knowledge
 snapshot and GPT-6 Luna at medium reasoning. It used Codex CLI 0.174.0 and three
 workers. The runner was the local `codex-skill-pure` working tree based on
 `df1a1b1`. The aggregate CSV records a hash of the changed runner files and

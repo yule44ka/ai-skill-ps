@@ -21,6 +21,7 @@ from .models import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
+EMAIL_DATA = ROOT / "data" / "email"
 RUNS = ROOT / ".ps-agent-runs"
 MODEL = "gpt-6-luna"
 EFFORT = "medium"
@@ -512,13 +513,14 @@ def run_agent(
     facts_validator = Draft202012Validator(json.loads(
         (Path(__file__).parent / "facts.schema.json").read_text(encoding="utf-8")
     ))
-    labels = (ROOT / "email-labels.md").read_text(encoding="utf-8")
+    labels = (EMAIL_DATA / "email-labels.md").read_text(encoding="utf-8")
     classes = re.findall(r"^\| `([^`]+)` \|", labels, re.MULTILINE)
-    service_order = re.findall(r"^- \[([^\]]+)\]\(data/professional-services/services/", labels, re.MULTILINE)
+    service_order = re.findall(r"^- \[([^\]]+)\]\(\.\./professional-services/services/", labels, re.MULTILINE)
     if set(service_order) != set(kb.services):
         raise ValueError("Service titles differ between the guide and the snapshot")
     assessment_type = assessment_schema(classes, service_order)
-    templates = (ROOT / "email-templates.md").read_text(encoding="utf-8")
+    template_path = EMAIL_DATA / "email-templates.md"
+    templates = template_path.read_text(encoding="utf-8")
     template_sections = re.split(r"^## (?=[123]\. )", templates, flags=re.MULTILINE)[1:]
     selected_templates = dict(zip(ROUTE_GUIDANCE, template_sections, strict=True))
     plan = run.stage("research-plan", lambda: run.structured(
@@ -651,9 +653,10 @@ def run_agent(
 
     template = selected_templates[route]
     anchor = template.splitlines()[0].lower().replace(".", "").replace(" ", "-")
+    template_ref = template_path.relative_to(ROOT).as_posix()
     template_source = {
-        "url": f"email-templates.md#{anchor}",
-        "title": "First-response email template", "path": "email-templates.md", "kind": "template",
+        "url": f"{template_ref}#{anchor}",
+        "title": "First-response email template", "path": template_ref, "kind": "template",
     }
     template_references = [
         {"url": url, "title": title, "path": template_source["path"], "kind": "template_reference"}

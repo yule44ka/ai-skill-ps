@@ -1,6 +1,6 @@
 # First-response email templates
 
-Use the [email annotation guide](email-labels.md) to identify the customer's primary request and the [Professional Services catalog](data/professional-services/catalog.md) to check which offerings address it. Preserve the subject when replying in the original thread. Fill in the bracketed fields before returning the draft. Use “Hi,” when the customer's name is unavailable.
+Use the [email annotation guide](email-labels.md) to identify the customer's primary request and the [Professional Services catalog](../professional-services/catalog.md) to check which offerings address it. Preserve the subject when replying in the original thread. Fill in the bracketed fields before returning the draft. Use “Hi,” when the customer's name is unavailable.
 
 ## 1. The request fits Professional Services
 

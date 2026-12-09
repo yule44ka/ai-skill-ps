@@ -617,10 +617,8 @@ def snapshot_index(manifest):
 
 
 def build_knowledge_base(stage):
-    agent_python = ROOT / ".venv-llamaindex" / "bin" / "python"
-    python = str(agent_python) if agent_python.is_file() else sys.executable
     subprocess.run(
-        [python, "-m", "ps_agent.knowledge", "--snapshot", str(stage.resolve())],
+        [sys.executable, "-m", "ps_agent.knowledge", "--snapshot", str(stage.resolve())],
         cwd=ROOT,
         check=True,
     )
