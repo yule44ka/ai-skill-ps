@@ -1,5 +1,12 @@
 # Agent Instructions
 
+Use English for all repository material, including documentation, code comments, filenames,
+generated output, test fixtures, dataset headers, and Beads issues. Preserve verbatim source
+material where it is collected as evidence or used as input data.
+
+When authorized to commit or push, use Iuliia Liutova's configured Git identity and her
+GitHub account (`yule44ka`). Do not add agent authorship, co-author trailers, or attribution.
+
 This project uses **bd** (beads) for issue tracking. Run `bd prime` for full workflow context.
 
 > **Architecture in one line:** Issues live in a local Dolt database

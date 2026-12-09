@@ -1,0 +1,122 @@
+{
+  "source_url": "https://lp.jetbrains.com/ps/menu/",
+  "entries": [
+    {
+      "category": null,
+      "title": "Access Pass",
+      "description": "One Pass, any mix. Training, consulting, deployment, or custom development – with this package, you can use any of the available services without initiating a new procurement cycle for every request.",
+      "details_url": "https://jb.gg/ps-ap",
+      "request_url": "https://lp.jetbrains.com/ps/menu/#request-a-service",
+      "resolved_url": "https://lp.jetbrains.com/ps-access-pass/",
+      "markdown": "services/access-pass/README.md"
+    },
+    {
+      "category": "Consultancy",
+      "title": "AI Agents Enablement",
+      "description": "Get expert guidance to build AI agents with Koog using best practices, modular design, and Kotlin-native workflows. Learn how to architect, integrate, and deploy agents with persistent memory and real-time capabilities.",
+      "details_url": "https://jb.gg/ps-dev-ai-agents",
+      "request_url": "https://lp.jetbrains.com/ps/menu/#request-a-service",
+      "resolved_url": "https://lp.jetbrains.com/ps-dev-ai-agents/",
+      "markdown": "services/ai-agents/README.md"
+    },
+    {
+      "category": "Consultancy",
+      "title": "TeamCity Deployment & Migration",
+      "description": "Get expert guidance for planning, configuring, and ensuring a smooth transition to your new setup with TeamCity. Your team retains full control while receiving advisory support.",
+      "details_url": "https://jb.gg/ps-dep-tc/consultancy",
+      "request_url": "https://lp.jetbrains.com/ps/menu/#request-a-service",
+      "resolved_url": "https://lp.jetbrains.com/ps/menu/ps-dep-tc/?tab-1757067711160-62683=consultancy",
+      "markdown": "services/teamcity-deployment-and-migration/variants/hands-off.md"
+    },
+    {
+      "category": "Consultancy",
+      "title": "Custom Plugin Development",
+      "description": "Build new plugins for JetBrains products or improve existing ones with expert guidance and collaborative support. Whether you need strategic advice or direct implementation assistance, we help your team design, refine, and adapt plugins to meet your unique requirements.",
+      "details_url": "https://jb.gg/ps-dev-plugin/consultancy",
+      "request_url": "https://lp.jetbrains.com/ps/menu/#request-a-service",
+      "resolved_url": "https://lp.jetbrains.com/ps-dev-plugin/?tab-1757945549739-17305=consultancy",
+      "markdown": "services/custom-plugin-development/variants/expert-guidance.md"
+    },
+    {
+      "category": "Consultancy",
+      "title": "IDE Services Installation Support",
+      "description": "Get expert support to configure infrastructure and install IDE Services.",
+      "details_url": "https://jb.gg/ps-con-ides/consultancy",
+      "request_url": "https://lp.jetbrains.com/ps/menu/#request-a-service",
+      "resolved_url": "https://lp.jetbrains.com/ps/menu/ps-con-ides/?tab-1757426141078-58191=consultancy",
+      "markdown": "services/ide-services-installation/variants/hands-off.md"
+    },
+    {
+      "category": "Consultancy",
+      "title": "MPS Consulting",
+      "description": "Accelerate your MPS development with direct, expert-led guidance for building and maintaining robust, custom domain-specific languages.",
+      "details_url": "https://jb.gg/ps-con-mps",
+      "request_url": "https://lp.jetbrains.com/ps/menu/#request-a-service",
+      "resolved_url": "https://lp.jetbrains.com/ps-con-mps/",
+      "markdown": "services/mps-consulting/README.md"
+    },
+    {
+      "category": "Consultancy",
+      "title": "Kotlin Multiplatform Consulting",
+      "description": "Partner with the Kotlin Team to seamlessly adopt KMP and accelerate the delivery of high-quality native Android and iOS applications while eliminating duplicate engineering efforts.",
+      "details_url": "https://jb.gg/ps-con-kmp",
+      "request_url": "https://lp.jetbrains.com/ps/menu/#request-a-service",
+      "resolved_url": "https://lp.jetbrains.com/ps-con-kmp/",
+      "markdown": "services/kotlin-multiplatform-consulting/README.md"
+    },
+    {
+      "category": "Education",
+      "title": "Productivity with IntelliJ IDEA",
+      "description": "Train your team to use IntelliJ IDEA effectively with our experts. Learn best practices that help your developers get the most out of the tools, and what matters to your team's day-to-day development.",
+      "details_url": "https://lp.jetbrains.com/ps-edu-idea/",
+      "request_url": "https://lp.jetbrains.com/ps/menu/#request-a-service",
+      "resolved_url": "https://lp.jetbrains.com/ps-edu-idea/",
+      "markdown": "services/intellij-idea-training/README.md"
+    },
+    {
+      "category": "Education",
+      "title": "AI-powered development in JetBrains IDEs",
+      "description": "Learn how to use AI Assistant and Junie in JetBrains IDEs to speed up or automate coding tasks while keeping your data private and secure.",
+      "details_url": "https://lp.jetbrains.com/ps-edu-ai/",
+      "request_url": "https://lp.jetbrains.com/ps/menu/#request-a-service",
+      "resolved_url": "https://lp.jetbrains.com/ps-edu-ai/",
+      "markdown": "services/ai-powered-development/README.md"
+    },
+    {
+      "category": "Custom Development",
+      "title": "AI Agents Development",
+      "description": "Develop and integrate custom AI Agents that work seamlessly with JetBrains tools. We help you design intelligent assistants tailored to your workflows — improving productivity, automation, and user experience.",
+      "details_url": "https://jb.gg/ps-dev-ai-agents",
+      "request_url": "https://lp.jetbrains.com/ps/menu/#request-a-service",
+      "resolved_url": "https://lp.jetbrains.com/ps-dev-ai-agents/",
+      "markdown": "services/ai-agents/README.md"
+    },
+    {
+      "category": "Custom Development",
+      "title": "Custom Plugin Development",
+      "description": "Build new plugins for JetBrains products or improve existing ones to better fit your team's needs. We help you design, refine, or repurpose plugins to support your custom requirements.",
+      "details_url": "https://lp.jetbrains.com/ps-dev-plugin/",
+      "request_url": "https://lp.jetbrains.com/ps/menu/#request-a-service",
+      "resolved_url": "https://lp.jetbrains.com/ps-dev-plugin/",
+      "markdown": "services/custom-plugin-development/README.md"
+    },
+    {
+      "category": "Deployment",
+      "title": "TeamCity Deployment & Migration",
+      "description": "Deploy a TeamCity instance or migrate to TeamCity with confidence. Get hands-on assistance for transferring data, adjusting configurations, and ensuring a smooth transition to your new setup.",
+      "details_url": "https://jb.gg/ps-dep-tc/hands-on",
+      "request_url": "https://lp.jetbrains.com/ps/menu/#request-a-service",
+      "resolved_url": "https://lp.jetbrains.com/ps/menu/ps-dep-tc/?tab-1757067711160-62683=hands-on",
+      "markdown": "services/teamcity-deployment-and-migration/variants/hands-on.md"
+    },
+    {
+      "category": "Deployment",
+      "title": "IDE Services Deployment",
+      "description": "Set up your infrastructure and install JetBrains IDE Services with expert hands-on help. We guide your team and provide assistance through the full deployment process, ensuring a smooth and efficient rollout.",
+      "details_url": "https://jb.gg/ps-con-ides/hands-on",
+      "request_url": "https://lp.jetbrains.com/ps/menu/#request-a-service",
+      "resolved_url": "https://lp.jetbrains.com/ps/menu/ps-con-ides/?tab-1757426141078-58191=hands-on",
+      "markdown": "services/ide-services-installation/variants/hands-on.md"
+    }
+  ]
+}

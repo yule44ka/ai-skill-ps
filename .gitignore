@@ -1,7 +1,28 @@
-
 # Beads / Dolt files (added by bd init)
 .dolt/
 *.db
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# Local IDE and macOS files
+/.idea/
+*.iml
+.DS_Store
+
+# Local environment settings
+.env
+.env.*
+!.env.example
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Professional Services crawler staging, backup, and lock
+/data/.professional-services-*/
+/data/.professional-services.lock

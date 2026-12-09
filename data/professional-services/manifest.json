@@ -1,0 +1,663 @@
+{
+  "schema_version": 1,
+  "retrieved_at": "2026-12-09T14:02:18+00:00",
+  "sitemaps": [
+    "https://lp.jetbrains.com/sitemap.xml",
+    "https://www.jetbrains.com/sitemap.xml"
+  ],
+  "redirects": {
+    "https://jb.gg/ps-ap": "https://lp.jetbrains.com/ps-access-pass/",
+    "https://jb.gg/ps-con-ides/consultancy": "https://lp.jetbrains.com/ps/menu/ps-con-ides/?tab-1757426141078-58191=consultancy",
+    "https://jb.gg/ps-con-ides/hands-on": "https://lp.jetbrains.com/ps/menu/ps-con-ides/?tab-1757426141078-58191=hands-on",
+    "https://jb.gg/ps-con-kmp": "https://lp.jetbrains.com/ps-con-kmp/",
+    "https://jb.gg/ps-con-mps": "https://lp.jetbrains.com/ps-con-mps/",
+    "https://jb.gg/ps-dep-tc/consultancy": "https://lp.jetbrains.com/ps/menu/ps-dep-tc/?tab-1757067711160-62683=consultancy",
+    "https://jb.gg/ps-dep-tc/hands-on": "https://lp.jetbrains.com/ps/menu/ps-dep-tc/?tab-1757067711160-62683=hands-on",
+    "https://jb.gg/ps-dev-ai-agents": "https://lp.jetbrains.com/ps-dev-ai-agents/",
+    "https://jb.gg/ps-dev-plugin/consultancy": "https://lp.jetbrains.com/ps-dev-plugin/?tab-1757945549739-17305=consultancy",
+    "https://jb.gg/ps": "https://lp.jetbrains.com/ps/",
+    "https://jb.gg/ps/": "https://lp.jetbrains.com/ps/",
+    "https://jb.gg/ps-catalog": "https://lp.jetbrains.com/ps/menu/"
+  },
+  "unavailable": [],
+  "sources": [
+    {
+      "url": "https://lp.jetbrains.com/ps/menu/",
+      "title": "Our Services",
+      "category": "catalog",
+      "markdown": "catalog.md",
+      "links": [
+        "https://jb.gg/ps-ap",
+        "https://jb.gg/ps-con-ides/consultancy",
+        "https://jb.gg/ps-con-ides/hands-on",
+        "https://jb.gg/ps-con-kmp",
+        "https://jb.gg/ps-con-mps",
+        "https://jb.gg/ps-dep-tc/consultancy",
+        "https://jb.gg/ps-dep-tc/hands-on",
+        "https://jb.gg/ps-dev-ai-agents",
+        "https://jb.gg/ps-dev-plugin/consultancy",
+        "https://kotlinlang.org/multiplatform/",
+        "https://lp.jetbrains.com/ps-dev-plugin/",
+        "https://lp.jetbrains.com/ps-edu-ai/",
+        "https://lp.jetbrains.com/ps-edu-idea/",
+        "https://lp.jetbrains.com/ps/",
+        "https://lp.jetbrains.com/ps/menu/#request-a-service",
+        "https://www.jetbrains.com/ide-services/",
+        "https://www.jetbrains.com/koog/",
+        "https://www.jetbrains.com/mps/",
+        "https://www.jetbrains.com/teamcity/"
+      ],
+      "found_on": [
+        "https://lp.jetbrains.com/ps-access-pass/",
+        "https://lp.jetbrains.com/ps-con-kmp/",
+        "https://lp.jetbrains.com/ps-con-mps/",
+        "https://lp.jetbrains.com/ps-dev-ai-agents/",
+        "https://lp.jetbrains.com/ps-dev-plugin/",
+        "https://lp.jetbrains.com/ps/",
+        "https://lp.jetbrains.com/ps/menu/ps-con-ides/",
+        "https://lp.jetbrains.com/ps/menu/ps-dep-tc/",
+        "https://lp.jetbrains.com/sitemap.xml"
+      ],
+      "sha256": "63dbc048fc5ee5aa5abe1c02bb9d898d5896aee4544a8f3b8c0850aa2c4466e7"
+    },
+    {
+      "url": "https://lp.jetbrains.com/ps/",
+      "title": "Professional Services",
+      "category": "overview",
+      "markdown": "overview.md",
+      "links": [
+        "https://lp.jetbrains.com/ps/#request-a-service",
+        "https://lp.jetbrains.com/ps/menu/"
+      ],
+      "found_on": [
+        "https://lp.jetbrains.com/ps/menu/",
+        "https://lp.jetbrains.com/sitemap.xml",
+        "https://platform.jetbrains.com/t/building-a-commercial-plugin-jetbrains-can-help-you-deliver-it-faster/2441"
+      ],
+      "sha256": "496de0762a94641fa4624ffaac3e70ab81b4b14a28e4db9eace35fb0de7d619b"
+    },
+    {
+      "url": "https://platform.jetbrains.com/t/building-a-commercial-plugin-jetbrains-can-help-you-deliver-it-faster/2441",
+      "title": "Building a Commercial Plugin? JetBrains Can Help You Deliver it Faster - Announcements - JetBrains Platform",
+      "category": "related",
+      "markdown": "related/custom-plugin-development-announcement.md",
+      "links": [
+        "https://jb.gg/ps",
+        "https://jb.gg/ps/#request-a-service",
+        "https://platform.jetbrains.com/u/Anna.Gasparyan",
+        "mailto:ps@jetbrains.com"
+      ],
+      "found_on": [],
+      "sha256": "16218a49c77354903a0c64faa6407437c3f19a6fb1a27adfa6f2fadadd16f5bc"
+    },
+    {
+      "url": "https://blog.jetbrains.com/teamcity/2025/10/livestream-recording-maximizing-teamcity/",
+      "title": "[Livestream recording] Maximizing TeamCity: New Features in Action and a Look Ahead - The JetBrains Blog",
+      "category": "related",
+      "markdown": "related/teamcity-professional-services.md",
+      "links": [
+        "http://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fblog.jetbrains.com%2Fteamcity%2F2025%2F10%2Flivestream-recording-maximizing-teamcity%2F",
+        "https://blog.jetbrains.com/teamcity/2025/10/livestream-maximizing-teamcity-oct22-2025/",
+        "https://blog.jetbrains.com/teamcity/2025/11/teamcity-202511/",
+        "https://blog.jetbrains.com/teamcity/tag/livestream/",
+        "https://blog.jetbrains.com/teamcity/tag/news/",
+        "https://blog.jetbrains.com/teamcity/tag/webinar/",
+        "https://twitter.com/intent/tweet?source=https%3A%2F%2Fblog.jetbrains.com%2Fteamcity%2F2025%2F10%2Flivestream-recording-maximizing-teamcity%2F&text=https%3A%2F%2Fblog.jetbrains.com%2Fteamcity%2F2025%2F10%2Flivestream-recording-maximizing-teamcity%2F&via=teamcity",
+        "https://www.facebook.com/sharer.php?u=https%3A%2F%2Fblog.jetbrains.com%2Fteamcity%2F2025%2F10%2Flivestream-recording-maximizing-teamcity%2F",
+        "https://www.jetbrains.com/teamcity/get-in-touch/"
+      ],
+      "found_on": [],
+      "sha256": "dded63732a7e59c1cf7c27c9b33c7c2b9b3b2e900ea771ec95951e08f80bc87d"
+    },
+    {
+      "url": "https://lp.jetbrains.com/ps-access-pass/",
+      "title": "Professional Services Access Pass",
+      "category": "service",
+      "markdown": "services/access-pass/README.md",
+      "links": [
+        "https://jb.gg/ps-catalog",
+        "https://lp.jetbrains.com/ps-access-pass/#request-a-service",
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/",
+        "https://www.jetbrains.com/support/enterprise-support/"
+      ],
+      "found_on": [
+        "https://lp.jetbrains.com/ps/menu/"
+      ],
+      "sha256": "ec882b40a6ce557411b185123379bdc3bfa9669150eae756691ef893338d5055"
+    },
+    {
+      "url": "https://lp.jetbrains.com/ps-dev-ai-agents/",
+      "title": "AI Agents and Agentic Workflows Development",
+      "category": "service",
+      "markdown": "services/ai-agents/README.md",
+      "links": [
+        "https://github.com/JetBrains/koog/blob/develop/README.md",
+        "https://lp.jetbrains.com/ps-dev-ai-agents/#request-a-service",
+        "https://lp.jetbrains.com/ps/menu/",
+        "https://www.jetbrains.com/junie/",
+        "https://www.jetbrains.com/koog/",
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/"
+      ],
+      "tabs": [
+        {
+          "title": "Custom Development",
+          "url": "https://lp.jetbrains.com/ps-dev-ai-agents/",
+          "markdown": "services/ai-agents/variants/custom-development.md",
+          "sha256": "540f518685712486603454b7d81cb7d3b0aa1165eaa2628759fe76f24014cc6c"
+        },
+        {
+          "title": "Expert Guidance",
+          "url": "https://lp.jetbrains.com/ps-dev-ai-agents/?1757945549739-17305=consultancy",
+          "markdown": "services/ai-agents/variants/expert-guidance.md",
+          "sha256": "e4934ab52b5116ecf43d27b976dfaed7b311faf47f753522a5e5a431199ddf7a"
+        }
+      ],
+      "found_on": [
+        "https://lp.jetbrains.com/ps/menu/"
+      ],
+      "sha256": "38629563500a5d1adfda5a8291b2770657ce9d80352a818412eb263f0237f4b7"
+    },
+    {
+      "url": "https://lp.jetbrains.com/ps-edu-ai/",
+      "title": "AI-Powered Development in JetBrains IDEs",
+      "category": "service",
+      "markdown": "services/ai-powered-development/README.md",
+      "links": [
+        "https://lp.jetbrains.com/ps-edu-ai/#request-a-service",
+        "https://resources.jetbrains.com/storage/products/professional-services/PS-EDU-AI.pdf"
+      ],
+      "found_on": [
+        "https://lp.jetbrains.com/ps/menu/"
+      ],
+      "sha256": "320cee6c3fb7e1c2a468abcdf1c8a0949adbb4d5746305ce1a9b304069a49961"
+    },
+    {
+      "url": "https://resources.jetbrains.com/storage/products/professional-services/PS-EDU-AI.pdf",
+      "title": "AI-Powered Development Service Description",
+      "category": "attachment",
+      "markdown": "services/ai-powered-development/documents/ps-edu-ai.md",
+      "links": [],
+      "attachment": "services/ai-powered-development/documents/ps-edu-ai.pdf",
+      "attachment_sha256": "2ca974d9f4f4649deb855301b9900425fa5f6c4ca1a3cf8aac711ceaabd82c4f",
+      "found_on": [
+        "https://lp.jetbrains.com/ps-edu-ai/"
+      ],
+      "sha256": "94d0f16a363f60e6562fd8461ed912873636dea2013429a2c2e0955d47d172ea"
+    },
+    {
+      "url": "https://lp.jetbrains.com/ps-dev-plugin/",
+      "title": "Custom Plugin Development",
+      "category": "service",
+      "markdown": "services/custom-plugin-development/README.md",
+      "links": [
+        "https://lp.jetbrains.com/ps-dev-plugin/#request-a-service",
+        "https://lp.jetbrains.com/ps/menu/",
+        "https://plugins.jetbrains.com/",
+        "https://plugins.jetbrains.com/docs/intellij/",
+        "https://www.jetbrains.com/ides/",
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/",
+        "https://www.jetbrains.com/teamcity/"
+      ],
+      "tabs": [
+        {
+          "title": "Custom Development",
+          "url": "https://lp.jetbrains.com/ps-dev-plugin/",
+          "markdown": "services/custom-plugin-development/variants/custom-development.md",
+          "sha256": "5e5684f8d5448afbf0f8e023e70df13caf191dbdac7dd0271fd7937343e2f54b"
+        },
+        {
+          "title": "Expert Guidance",
+          "url": "https://lp.jetbrains.com/ps-dev-plugin/?1757945549739-17305=consultancy",
+          "markdown": "services/custom-plugin-development/variants/expert-guidance.md",
+          "sha256": "8b8ad92aeccd3b2c83ab2f32154c5783b41cec63d04278696ba12137c20650bb"
+        },
+        {
+          "title": "Collaborative Development",
+          "url": "https://lp.jetbrains.com/ps-dev-plugin/?1757945549739-17305=hands-on",
+          "markdown": "services/custom-plugin-development/variants/collaborative-development.md",
+          "sha256": "9b85c7c21a72b793cfc556bfd9ef73dd2f5e45b7f153117cbc18a19dfc77b3e8"
+        }
+      ],
+      "found_on": [
+        "https://lp.jetbrains.com/ps-edu-idea/",
+        "https://lp.jetbrains.com/ps/menu/",
+        "https://lp.jetbrains.com/sitemap.xml"
+      ],
+      "sha256": "e78f790a0e4badf340854dc23820ebc075267aa99d5acc2b3a2e1d23ed5b8115"
+    },
+    {
+      "url": "https://lp.jetbrains.com/ps/menu/ps-con-ides/",
+      "title": "IDE Services Installation Support",
+      "category": "service",
+      "markdown": "services/ide-services-installation/README.md",
+      "links": [
+        "https://lp.jetbrains.com/ps/menu/",
+        "https://lp.jetbrains.com/ps/menu/ps-con-ides/#request-a-service",
+        "https://www.jetbrains.com/ide-services/",
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/"
+      ],
+      "tabs": [
+        {
+          "title": "Hands-off",
+          "url": "https://lp.jetbrains.com/ps/menu/ps-con-ides/",
+          "markdown": "services/ide-services-installation/variants/hands-off.md",
+          "sha256": "073fe54380d46b09e3e31faa9f170543280e7c5af83a0af236e410eda42f6150"
+        },
+        {
+          "title": "Hands-on",
+          "url": "https://lp.jetbrains.com/ps/menu/ps-con-ides/?1757426141078-58191=hands-on",
+          "markdown": "services/ide-services-installation/variants/hands-on.md",
+          "sha256": "30bc3f74ceb2c7d6fd50e0a23492dd250f7a084fde2a714fa65326a97ecbeedb"
+        },
+        {
+          "title": "Custom",
+          "url": "https://lp.jetbrains.com/ps/menu/ps-con-ides/?1757426141078-58191=custom",
+          "markdown": "services/ide-services-installation/variants/custom.md",
+          "sha256": "9998b6992f7beaa590283018d73f2726f37f2424774ad22425978a6c116165de"
+        }
+      ],
+      "found_on": [
+        "https://lp.jetbrains.com/ps/menu/",
+        "https://lp.jetbrains.com/sitemap.xml"
+      ],
+      "sha256": "d2c350beb7b3629aec0ce529dc2f40273c7bf22946f09972d76663e397169ee8"
+    },
+    {
+      "url": "https://lp.jetbrains.com/ps-edu-idea/",
+      "title": "Productivity with IntelliJ IDEA Workshop",
+      "category": "service",
+      "markdown": "services/intellij-idea-training/README.md",
+      "links": [
+        "https://lp.jetbrains.com/ps-dev-plugin/",
+        "https://lp.jetbrains.com/ps-edu-idea/#request-a-service",
+        "https://resources.jetbrains.com/storage/products/intellij-idea/docs/Driving%20Business%20Growth%20With%20IntelliJ%20IDEA.pdf",
+        "https://resources.jetbrains.com/storage/products/professional-services/PS-EDU-IDEA.pdf"
+      ],
+      "found_on": [
+        "https://lp.jetbrains.com/ps/menu/"
+      ],
+      "sha256": "6f2d28bd797734d538cc3210b9abf249f06f27490c24125c2c746b9f206fc9b5"
+    },
+    {
+      "url": "https://resources.jetbrains.com/storage/products/intellij-idea/docs/Driving%20Business%20Growth%20With%20IntelliJ%20IDEA.pdf",
+      "title": "Driving Business Growth with IntelliJ IDEA",
+      "category": "attachment",
+      "markdown": "services/intellij-idea-training/documents/driving-business-growth-with-intellij-idea.md",
+      "links": [],
+      "attachment": "services/intellij-idea-training/documents/driving-business-growth-with-intellij-idea.pdf",
+      "attachment_sha256": "80fa99dab9c8dcad45d24995236d67ab328e6b857d08c2a59cc923c1a5167c87",
+      "found_on": [
+        "https://lp.jetbrains.com/ps-edu-idea/"
+      ],
+      "sha256": "368c8b0fe628db16f86c357a53456250283d84df49d88ec914d6dfe7b2bced9b"
+    },
+    {
+      "url": "https://resources.jetbrains.com/storage/products/professional-services/PS-EDU-IDEA.pdf",
+      "title": "IntelliJ IDEA Training Service Description",
+      "category": "attachment",
+      "markdown": "services/intellij-idea-training/documents/ps-edu-idea.md",
+      "links": [],
+      "attachment": "services/intellij-idea-training/documents/ps-edu-idea.pdf",
+      "attachment_sha256": "137af54ef293a31030a129d5440229e20d5207c75fcc888b0b691177ba89e732",
+      "found_on": [
+        "https://lp.jetbrains.com/ps-edu-idea/"
+      ],
+      "sha256": "0bf8cb7fed2033edeeb2cbc8ae56c14d3a1ad647a421ebf404f0d8e3a42b63a9"
+    },
+    {
+      "url": "https://lp.jetbrains.com/ps-con-kmp/",
+      "title": "Kotlin Multiplatform Consulting",
+      "category": "service",
+      "markdown": "services/kotlin-multiplatform-consulting/README.md",
+      "links": [
+        "https://blog.jetbrains.com/kotlin/2026/04/helping-decision-makers-say-yes-to-kmp/#quantifiable-metrics-for-kmp-adoption",
+        "https://jb.gg/ps-catalog",
+        "https://kotlinlang.org/case-studies/?type=multiplatform",
+        "https://kotlinlang.org/lp/kotlin-for-business/",
+        "https://lp.jetbrains.com/ps-con-kmp/#request-discovery-call",
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/"
+      ],
+      "found_on": [
+        "https://lp.jetbrains.com/ps/menu/"
+      ],
+      "sha256": "85b30101307f026204e5fe69f9264d10fd28be81f416462c278884c44bf43061"
+    },
+    {
+      "url": "https://lp.jetbrains.com/ps-con-mps/",
+      "title": "MPS Consulting",
+      "category": "service",
+      "markdown": "services/mps-consulting/README.md",
+      "links": [
+        "https://jb.gg/ps-catalog",
+        "https://lp.jetbrains.com/ps-con-mps/#request-a-service",
+        "https://lp.jetbrains.com/ps/menu/",
+        "https://www.jetbrains.com/help/mps/",
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/",
+        "https://www.jetbrains.com/mps/"
+      ],
+      "found_on": [
+        "https://lp.jetbrains.com/ps/menu/"
+      ],
+      "sha256": "f4a6136fdb4483a630d2c4e2354ccbf318ee09dbd386f7ccb35fa4ae484c129a"
+    },
+    {
+      "url": "https://lp.jetbrains.com/ps/menu/ps-dep-tc/",
+      "title": "TeamCity Deployment and Migration",
+      "category": "service",
+      "markdown": "services/teamcity-deployment-and-migration/README.md",
+      "links": [
+        "https://lp.jetbrains.com/ps/menu/",
+        "https://lp.jetbrains.com/ps/menu/ps-dep-tc/#request-a-service",
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/",
+        "https://www.jetbrains.com/teamcity/"
+      ],
+      "tabs": [
+        {
+          "title": "Hands-Off",
+          "url": "https://lp.jetbrains.com/ps/menu/ps-dep-tc/",
+          "markdown": "services/teamcity-deployment-and-migration/variants/hands-off.md",
+          "sha256": "d21633e916fe011f596b5bad6fe23b75b732cc92456198caff65c4261e13b496"
+        },
+        {
+          "title": "Hands-On",
+          "url": "https://lp.jetbrains.com/ps/menu/ps-dep-tc/?1757067711160-62683=1757067711160-94060",
+          "markdown": "services/teamcity-deployment-and-migration/variants/hands-on.md",
+          "sha256": "5ba5d6c2fc1f8485a32f9071e502b13e70c3f351ead5dc8aeaddd891d06321b2"
+        },
+        {
+          "title": "Custom",
+          "url": "https://lp.jetbrains.com/ps/menu/ps-dep-tc/?1757067711160-62683=BlockTab-1757071538617-24811",
+          "markdown": "services/teamcity-deployment-and-migration/variants/custom.md",
+          "sha256": "138e5c1ee7556c7abe116c4093ffc760c8f323deca34f265d2f3c3735ccf7706"
+        }
+      ],
+      "found_on": [
+        "https://lp.jetbrains.com/ps/menu/"
+      ],
+      "sha256": "c1a495f8b8fef6658a2adb55dc03c92615c0826b40c805aab9b61dcd4686496e"
+    },
+    {
+      "url": "https://www.jetbrains.com/legal/docs/terms/professional-services/1.0/",
+      "title": "JETBRAINS PROFESSIONAL SERVICES TERMS AND CONDITIONS",
+      "category": "terms_archive",
+      "markdown": "terms/archive/1.0/README.md",
+      "links": [
+        "https://sales.jetbrains.com",
+        "https://www.jetbrains.com/legal/docs/privacy/privacy/",
+        "https://www.jetbrains.com/legal/docs/store/terms/",
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.0/1.0.docx",
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.0/1.0.pdf",
+        "https://www.jetbrains.com/legal/dpa/",
+        "https://www.jetbrains.com/legal/websites/",
+        "https://www.jetbrains.com/store/terms/",
+        "https://www.jetbrains.com/support/sales/",
+        "mailto:legal@jetbrains.com"
+      ],
+      "found_on": [
+        "https://www.jetbrains.com/sitemap.xml"
+      ],
+      "sha256": "8a33c8bd16cfd1ea176b0f5c712120cacabb58a73e19444bb464049b22063d8e"
+    },
+    {
+      "url": "https://www.jetbrains.com/legal/docs/terms/professional-services/1.0/1.0.docx",
+      "title": "Professional Services Terms (DOCX)",
+      "category": "attachment",
+      "markdown": "terms/archive/1.0/terms-docx.md",
+      "links": [],
+      "attachment": "terms/archive/1.0/terms.docx",
+      "attachment_sha256": "366eb963f7681470b3faf6e9cb92d15c08d53462486db0499232bc8a2e03c760",
+      "found_on": [
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.0/"
+      ],
+      "sha256": "ce5339d041a86d1a0fe85baab8617a61176b5f8b353197d67cc8bf05c7212611"
+    },
+    {
+      "url": "https://www.jetbrains.com/legal/docs/terms/professional-services/1.0/1.0.pdf",
+      "title": "Professional Services Terms (PDF)",
+      "category": "attachment",
+      "markdown": "terms/archive/1.0/terms-pdf.md",
+      "links": [],
+      "attachment": "terms/archive/1.0/terms.pdf",
+      "attachment_sha256": "ef0b2e6b685d951beea9545ff5ff650ce5bac4f2e45fdda1b6c617b267b49f54",
+      "found_on": [
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.0/"
+      ],
+      "sha256": "2256439b434a956aa6f89b8f86fa69884e8485640e9004070ceef41b4ba62f86"
+    },
+    {
+      "url": "https://www.jetbrains.com/legal/docs/terms/professional-services/1.1/",
+      "title": "JETBRAINS PROFESSIONAL SERVICES TERMS AND CONDITIONS",
+      "category": "terms_archive",
+      "markdown": "terms/archive/1.1/README.md",
+      "links": [
+        "https://sales.jetbrains.com",
+        "https://www.jetbrains.com/legal/docs/privacy/privacy/",
+        "https://www.jetbrains.com/legal/docs/store/terms/",
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.1/1.1.docx",
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.1/1.1.pdf",
+        "https://www.jetbrains.com/legal/dpa/",
+        "https://www.jetbrains.com/legal/websites/",
+        "https://www.jetbrains.com/store/terms/",
+        "https://www.jetbrains.com/support/sales/",
+        "mailto:legal@jetbrains.com"
+      ],
+      "found_on": [
+        "https://www.jetbrains.com/sitemap.xml"
+      ],
+      "sha256": "771d848629a4bc5b710cb41d20aca5a03a89fe8bb75c36e05d06d9dd9eac35d1"
+    },
+    {
+      "url": "https://www.jetbrains.com/legal/docs/terms/professional-services/1.1/1.1.docx",
+      "title": "Professional Services Terms (DOCX)",
+      "category": "attachment",
+      "markdown": "terms/archive/1.1/terms-docx.md",
+      "links": [],
+      "attachment": "terms/archive/1.1/terms.docx",
+      "attachment_sha256": "5ec59f6b580064854ed1c27ac1614899efea231a59ff98bf81d06cdcd650a2ad",
+      "found_on": [
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.1/"
+      ],
+      "sha256": "d2cb3b81a56992c0a9a0194db575d061eef5e020f97dfaf57e4071b2676f5458"
+    },
+    {
+      "url": "https://www.jetbrains.com/legal/docs/terms/professional-services/1.1/1.1.pdf",
+      "title": "Professional Services Terms (PDF)",
+      "category": "attachment",
+      "markdown": "terms/archive/1.1/terms-pdf.md",
+      "links": [],
+      "attachment": "terms/archive/1.1/terms.pdf",
+      "attachment_sha256": "d6e9d5a36aa1130c27e6b57fc6a23364934169e44618ffec1714126ebc0328fd",
+      "found_on": [
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.1/"
+      ],
+      "sha256": "475963cc5a79ef52cda8b39c226e0dbecb3192afa686b5717246a47132a7aff6"
+    },
+    {
+      "url": "https://www.jetbrains.com/legal/docs/terms/professional-services/1.2/",
+      "title": "JETBRAINS PROFESSIONAL SERVICES TERMS AND CONDITIONS",
+      "category": "terms_archive",
+      "markdown": "terms/archive/1.2/README.md",
+      "links": [
+        "https://sales.jetbrains.com",
+        "https://www.jetbrains.com/legal/docs/privacy/privacy/",
+        "https://www.jetbrains.com/legal/docs/store/terms/",
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.2/1.2.docx",
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.2/1.2.pdf",
+        "https://www.jetbrains.com/legal/dpa/",
+        "https://www.jetbrains.com/legal/websites/",
+        "https://www.jetbrains.com/store/terms/",
+        "https://www.jetbrains.com/support/sales/",
+        "mailto:legal@jetbrains.com"
+      ],
+      "found_on": [
+        "https://www.jetbrains.com/sitemap.xml"
+      ],
+      "sha256": "339990e23de1731f449a55288ddcc2c3cd37c8f5923f1ad0f99e55060e661bb9"
+    },
+    {
+      "url": "https://www.jetbrains.com/legal/docs/terms/professional-services/1.2/1.2.docx",
+      "title": "Professional Services Terms (DOCX)",
+      "category": "attachment",
+      "markdown": "terms/archive/1.2/terms-docx.md",
+      "links": [],
+      "attachment": "terms/archive/1.2/terms.docx",
+      "attachment_sha256": "43c76a7610fe495d8f0e976fc64b37c09776e45463d936e55c981b603f9b6379",
+      "found_on": [
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.2/"
+      ],
+      "sha256": "dc4d8104acabd592695f3a4d8eb09f01900901dd72dafe6ef8383a0187d9950f"
+    },
+    {
+      "url": "https://www.jetbrains.com/legal/docs/terms/professional-services/1.2/1.2.pdf",
+      "title": "Professional Services Terms (PDF)",
+      "category": "attachment",
+      "markdown": "terms/archive/1.2/terms-pdf.md",
+      "links": [],
+      "attachment": "terms/archive/1.2/terms.pdf",
+      "attachment_sha256": "5543de5d39a0b57bb804783f37748d69069af01ac5cc3bb93f75543ac0c434ea",
+      "found_on": [
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.2/"
+      ],
+      "sha256": "7478353ffb82d57bb6c719cb8e59cac21fc45eb196dba115099d057939b3ad80"
+    },
+    {
+      "url": "https://www.jetbrains.com/legal/docs/terms/professional-services/1.3/",
+      "title": "JetBrains Professional Services Terms",
+      "category": "terms_archive",
+      "markdown": "terms/archive/1.3/README.md",
+      "links": [
+        "https://sales.jetbrains.com",
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.3/1.3.docx",
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.3/1.3.pdf",
+        "https://www.jetbrains.com/store/terms/",
+        "https://www.jetbrains.com/support/sales/",
+        "mailto:legal@jetbrains.com"
+      ],
+      "found_on": [
+        "https://www.jetbrains.com/sitemap.xml"
+      ],
+      "sha256": "21d041b4e1b4a8224281fccde60574330b9c22119bbcb393e276637c9358a3e4"
+    },
+    {
+      "url": "https://www.jetbrains.com/legal/docs/terms/professional-services/1.3/1.3.docx",
+      "title": "Professional Services Terms (DOCX)",
+      "category": "attachment",
+      "markdown": "terms/archive/1.3/terms-docx.md",
+      "links": [],
+      "attachment": "terms/archive/1.3/terms.docx",
+      "attachment_sha256": "44fd74dc253c1a92fe000e5c861b220a5454e06d852f0c0834e1fb41dbec0f24",
+      "found_on": [
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.3/"
+      ],
+      "sha256": "7d966b7fb769e602f71d7261b8e0836ff81c649002af9a23fa8c2c856f59ba38"
+    },
+    {
+      "url": "https://www.jetbrains.com/legal/docs/terms/professional-services/1.3/1.3.pdf",
+      "title": "Professional Services Terms (PDF)",
+      "category": "attachment",
+      "markdown": "terms/archive/1.3/terms-pdf.md",
+      "links": [],
+      "attachment": "terms/archive/1.3/terms.pdf",
+      "attachment_sha256": "7d824d7e0ebfe91184b8a546c7e47e2db018e207991285069fd3dfe0e3acd1e5",
+      "found_on": [
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.3/"
+      ],
+      "sha256": "8afaee2b0576e9e8fb3eaf210d170ac29a6b2694ca186918ea66b66f02b0d6d9"
+    },
+    {
+      "url": "https://www.jetbrains.com/legal/docs/terms/professional-services/1.4/",
+      "title": "JetBrains Professional Services Terms",
+      "category": "terms_archive",
+      "markdown": "terms/archive/1.4/README.md",
+      "links": [
+        "https://sales.jetbrains.com",
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.4/1.4.docx",
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.4/1.4.pdf",
+        "https://www.jetbrains.com/store/terms/",
+        "https://www.jetbrains.com/support/sales/",
+        "mailto:legal@jetbrains.com"
+      ],
+      "found_on": [
+        "https://www.jetbrains.com/sitemap.xml"
+      ],
+      "sha256": "a94e2b496871a8f2e8994625d7cf3fe5fbee55c659b99dff734c0c66570db3f6"
+    },
+    {
+      "url": "https://www.jetbrains.com/legal/docs/terms/professional-services/1.4/1.4.docx",
+      "title": "Professional Services Terms (DOCX)",
+      "category": "attachment",
+      "markdown": "terms/archive/1.4/terms-docx.md",
+      "links": [],
+      "attachment": "terms/archive/1.4/terms.docx",
+      "attachment_sha256": "7a28a4534eaa967cf7ba2e6e861db79f067f28a42d35dc5cf01e6a13c6171752",
+      "found_on": [
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.4/"
+      ],
+      "sha256": "ebb111f47d77f4fa19d5aa2150915b54f423da8f96fad5209bee7dc886dc3736"
+    },
+    {
+      "url": "https://www.jetbrains.com/legal/docs/terms/professional-services/1.4/1.4.pdf",
+      "title": "Professional Services Terms (PDF)",
+      "category": "attachment",
+      "markdown": "terms/archive/1.4/terms-pdf.md",
+      "links": [],
+      "attachment": "terms/archive/1.4/terms.pdf",
+      "attachment_sha256": "d7084bf1b081063fb7c0f71ea6dfa0f0272b2cd761888d10bf34ec2656cb406a",
+      "found_on": [
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/1.4/"
+      ],
+      "sha256": "e28f0122a4e7a861e281409209548190936cb956df3f7aae5af9f307f01ce459"
+    },
+    {
+      "url": "https://www.jetbrains.com/legal/docs/terms/professional-services/",
+      "title": "JetBrains Professional Services Terms",
+      "category": "current_terms",
+      "markdown": "terms/current/README.md",
+      "links": [
+        "https://sales.jetbrains.com",
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/professional-services.docx",
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/professional-services.pdf",
+        "https://www.jetbrains.com/store/terms/",
+        "https://www.jetbrains.com/support/sales/",
+        "mailto:legal@jetbrains.com"
+      ],
+      "found_on": [
+        "https://lp.jetbrains.com/ps-access-pass/",
+        "https://lp.jetbrains.com/ps-con-kmp/",
+        "https://lp.jetbrains.com/ps-con-mps/",
+        "https://lp.jetbrains.com/ps-dev-ai-agents/",
+        "https://lp.jetbrains.com/ps-dev-plugin/",
+        "https://lp.jetbrains.com/ps/menu/ps-con-ides/",
+        "https://lp.jetbrains.com/ps/menu/ps-dep-tc/",
+        "https://www.jetbrains.com/sitemap.xml"
+      ],
+      "sha256": "af62a7e9858735af7f4cd77cb41ab7b621a3800a5406c21a7670ba31fb26b289"
+    },
+    {
+      "url": "https://www.jetbrains.com/legal/docs/terms/professional-services/professional-services.docx",
+      "title": "Professional Services Terms (DOCX)",
+      "category": "attachment",
+      "markdown": "terms/current/terms-docx.md",
+      "links": [],
+      "attachment": "terms/current/terms.docx",
+      "attachment_sha256": "606a09df69ba4fb46990e20acb6cec2277cc0d3a1345ae6a8e2a5517923866de",
+      "found_on": [
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/"
+      ],
+      "sha256": "85ea2071522773c16a87cdea9ef7cd52f6a847644045ce59ca7d8aa9266af015"
+    },
+    {
+      "url": "https://www.jetbrains.com/legal/docs/terms/professional-services/professional-services.pdf",
+      "title": "Professional Services Terms (PDF)",
+      "category": "attachment",
+      "markdown": "terms/current/terms-pdf.md",
+      "links": [],
+      "attachment": "terms/current/terms.pdf",
+      "attachment_sha256": "68f798989a4259f666cb501c7b3ed3159bb9557e9f28ce78eea37df4dd603afb",
+      "found_on": [
+        "https://www.jetbrains.com/legal/docs/terms/professional-services/"
+      ],
+      "sha256": "89f70d7b2e11634a65c5037a8a8259ee6eb4f332af00cffa712fb139d0f9462f"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+sender,message_text
+"Sanne Visser, Engineering Manager, Brightline Logistics","Hi,
+We’d like to book the Productivity with IntelliJ IDEA workshop for
+our backend team. We have read the service description and the agenda
+works for us as it is. There will be 14 participants, online, any
+date in the second half of February.
+Could you send us a quote and the next steps for payment? We’ll issue
+a PO as soon as we have the quote.
+Best regards, Sanne"
+"Tom Harris, Northgate Insurance","Hello,
+We are looking into AI coding tools for our developers and would like
+to understand what you can offer. Can you help us?
+Thanks, Tom"
+"Lukas Brandt, DevOps Lead, Arvento","Hi,
+After updating to TeamCity 2026.1, our build agents keep
+disconnecting every few hours. We’ve restarted the server and checked
+the logs but can’t find the cause. Several teams are blocked.
+Can your Professional Services team look into this urgently?
+Lukas"
+"Katrin Weber, Leiterin Entwicklungswerkzeuge, Brenner Medizintechnik GmbH","Guten Tag,
+wir entwickeln intern ein Tool zur Verwaltung von Anforderungen und
+möchten es direkt in IntelliJ IDEA integrieren. Unsere Entwickler
+sollen Anforderungen im Editor sehen und mit dem Code verknüpfen
+können.
+Wir haben etwa 60 Entwickler und ein eigenes Team, das das Tool
+pflegt, aber keine Erfahrung mit der Plugin-Entwicklung. Können Sie
+uns ein Angebot für die Entwicklung eines solchen Plugins machen?
+Mit freundlichen Grüßen
+Katrin Weber"
+"Priya Nair, Head of Support Operations, Clearpath Software","Hi,
+We moved from Jira to YouTrack last quarter and are missing some of
+the automation we had before. For example, we need tickets to be
+reassigned automatically when they move to Review, and SLA reminders
+for our support queue.
+Do you offer help with writing YouTrack workflows, or can you
+recommend someone who does?
+Best,
+Priya"
+"Daniel Okafor, VP of Engineering, Fernway Health","Hello,
+
+Our engineering department has grown from 20 to 90 people in two
+years, and our processes did not grow with it. Releases are slow and
+every team works differently.
+We would like an external audit of our development process and
+recommendations on how to set up our SDLC. We use IntelliJ IDEA,
+YouTrack and TeamCity. Is this something you do?
+Kind regards,
+Daniel Okafor"
+"Martin Svoboda, IT Development Manager, Moravia Savings Bank","Dear JetBrains team,
+We have a large PL/I codebase on the mainframe and about 25
+developers maintaining it. They currently use an old Eclipse-based
+tool that is no longer updated.
+We would like JetBrains to add PL/I support to IntelliJ IDEA, with
+syntax highlighting and code navigation as a minimum. We are prepared
+to co-fund the development. Who could we talk to about this?
+Kind regards,
+Martin Svoboda"
+"Elena Gruber, Infrastructure Manager, Kalvex Industrial Systems","Hello,
+We plan to move our TeamCity On-Premises installation (about 40
+agents) to new servers in our own data center and upgrade it to the
+latest version.
+Our security policy does not allow remote access to this environment,
+so the work would need to be done on site at our office in Vienna.
+Could you send us a proposal for an engineer to come to us for this?
+Best regards,
+Elena Gruber"
+"Jonas Lindqvist, Platform Engineer, Saltwater Games","Hi,
+
+We run TeamCity On-Premises 2025.07 with around 300 build
+configurations and 20 agents. We’ve decided to move to TeamCity Cloud
+so we no longer have to maintain the server ourselves.
+We’d like hands-on help with the migration, including moving our
+build history and setting up cloud agents. Our target is to finish
+before the end of Q2. Could you share the next steps?
+Thanks,
+Jonas"
+"Alex, Founder, Bookly (bookly.example)","hey!
+I’m the founder of a small startup (3 people, pre-seed). We want to
+build an AI agent that answers our customers on WhatsApp and books
+meetings automatically. We use IntelliJ IDEA Community Edition.
+Budget is tight right now. Could you do it for free or for equity? It
+would be a great case study for you :)
+Alex"
