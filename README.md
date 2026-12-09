@@ -88,7 +88,7 @@ In the [final comparison](evaluations/20261209-draft-review/README.md), each mod
 
 Both Codex modes selected the IntelliJ IDEA workshop for email 06, which asked for a broader development-process audit and was labeled with no specific service. Self-review measures the workflow's own review outcome. The accuracy, timing, and cost figures describe this batch of 10 examples. Costs are estimates from recorded tokens and web-search calls.
 
-I built **Codex Skill (Draft Only)** because I suspected that generating evidence annotations for the incoming email and draft added time and API cost. I wanted a mode that returns a plain-text reply without displaying those annotations. The draft-only mode averaged **8.4 seconds less per email** and cost **about $0.01 less across the batch**. Both modes still generate evidence annotations internally, so these figures compare the complete workflows. Measuring the cost of the annotations themselves would require a run that skips generating them.
+I built **Codex Skill (Draft Only)** because I suspected that generating evidence annotations added time and API cost, and I wanted an option that displays just the reply. The gains were modest in my 10-email evaluation. Compared with Codex Skill, Draft Only took **8.4 seconds less per email** on average and cost **about $0.01 less for the whole batch**. Both modes still generate evidence annotations internally, so these figures compare the complete workflows.
 
 [Per-email results](evaluations/20261209-draft-review/email_runs.csv) · [Run summary](evaluations/20261209-draft-review/run_summary.csv)
 
