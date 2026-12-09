@@ -85,7 +85,6 @@ In the [final comparison](evaluations/20261209-draft-review/README.md), each mod
 | Passed model self-review | 10/10 | 10/10 | 10/10 |
 | Mean elapsed time | 33.9 s | 86.3 s | 77.9 s |
 | Total estimated API cost | $0.117 | $0.290 | $0.280 |
-| Link-free CLI output check | — | — | 10/10 |
 
 Both Codex modes selected the IntelliJ IDEA workshop for email 06, which asked for a broader development-process audit and was labeled with no specific service. Self-review measures the workflow's own review outcome. The accuracy, timing, and cost figures describe this batch of 10 examples. Costs are estimates from recorded tokens and web-search calls.
 
