@@ -174,7 +174,7 @@ function showHighlights(container, text, ranges, showEvidence) {
 
 function quoteBlock(label, text, color) {
   const section = document.createElement("section");
-  const heading = document.createElement("h3");
+  const heading = document.createElement("h4");
   const quote = document.createElement("blockquote");
   heading.textContent = label;
   quote.textContent = text;
@@ -192,9 +192,6 @@ function quoteEvidence(quote, color) {
 }
 
 function sourcesList(sources) {
-  const section = document.createElement("section");
-  const heading = document.createElement("h3");
-  heading.textContent = "Sources";
   const list = document.createElement("ul");
   for (const source of sources) {
     const item = document.createElement("li");
@@ -210,13 +207,29 @@ function sourcesList(sources) {
     }
     list.append(item);
   }
-  section.append(heading, list);
-  return section;
+  return list;
 }
 
-function showDialog(title, contents) {
+function showDialog(title, rationale, sources, excerpts) {
+  const comment = document.createElement("section");
+  const paragraph = document.createElement("p");
+  const label = document.createElement("strong");
+  label.textContent = "Comment:";
+  paragraph.append(label, " ", rationale);
+  comment.append(paragraph);
+  if (sources?.length) comment.append(sourcesList(sources));
+
+  const evidence = document.createElement("section");
+  const heading = document.createElement("h3");
+  heading.textContent = "Evidence:";
+  evidence.append(heading, ...excerpts);
+  if (!excerpts.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "No linked email excerpts.";
+    evidence.append(empty);
+  }
   byId("evidence-title").textContent = title;
-  byId("evidence-content").replaceChildren(...contents);
+  byId("evidence-content").replaceChildren(comment, evidence);
   dialog.showModal();
 }
 
@@ -234,11 +247,7 @@ function renderIncoming() {
     return range ? [{ ...range, tone: color, evidence: quote }] : [];
   });
   showHighlights(byId("incoming-preview"), text, ranges, ({ evidence: quote, tone: color }) => {
-    const rationale = document.createElement("p");
-    rationale.textContent = quote.rationale;
-    const contents = [...quoteEvidence(quote, color), rationale];
-    if (quote.sources?.length) contents.push(sourcesList(quote.sources));
-    showDialog("Email evidence", contents);
+    showDialog("Incoming email", quote.rationale, quote.sources, quoteEvidence(quote, color));
   });
 }
 
@@ -279,17 +288,12 @@ function renderReply() {
     const range = span && markColor < 4 && highlightRange(anchor, span, start);
     if (range) ranges.push({ ...range, tone: markColor, evidence: statement });
   }
-  showHighlights(byId("reply-preview"), text, ranges, (range) => {
-    const { evidence: statement, tone: color } = range;
-    const rationale = document.createElement("p");
-    rationale.textContent = statement.rationale;
-    const contents = [quoteBlock("Reply excerpt", text.slice(range.start, range.end), color), rationale];
-    for (const evidence of statement.email_evidence) {
-      const quote = state.incoming.quotes.find((item) => item.id === evidence.quote_id);
-      if (quote) contents.push(...quoteEvidence(quote, color));
-    }
-    if (statement.sources.length) contents.push(sourcesList(statement.sources));
-    showDialog("Reply evidence", contents);
+  showHighlights(byId("reply-preview"), text, ranges, ({ evidence: statement, tone: color }) => {
+    const excerpts = statement.email_evidence.flatMap(({ quote_id }) => {
+      const quote = state.incoming.quotes.find((item) => item.id === quote_id);
+      return quote ? quoteEvidence(quote, color) : [];
+    });
+    showDialog("Draft reply", statement.rationale, statement.sources, excerpts);
   });
 }
 
