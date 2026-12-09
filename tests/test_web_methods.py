@@ -2,6 +2,7 @@ import http.client
 import json
 import tempfile
 import threading
+import time
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -83,6 +84,48 @@ class WebMethodTests(unittest.TestCase):
         status, _ = self.request("POST", "/api/runs", {"email": "Email", "method": "unknown"})
         self.assertEqual(status, 400)
         self.assertEqual(len(list(self.runs.iterdir())), 1)
+
+    def test_pure_method_returns_both_reply_languages_without_highlight_evidence(self):
+        copies = {"original": "Bonjour,\n", "english": "Hi,\n"}
+
+        def finish(run, *args, **kwargs):
+            (run.path / "initial_email.txt").write_text("Bonjour", encoding="utf-8")
+            (run.path / "initial_email_en.txt").write_text("Hi", encoding="utf-8")
+            (run.path / "final_email.txt").write_text(copies["original"], encoding="utf-8")
+            (run.path / "final_email_en.txt").write_text(copies["english"], encoding="utf-8")
+            run.save("10-initial-email-alignment", {
+                "message_language": "French", "original_file": "initial_email.txt",
+                "english_file": "initial_email_en.txt", "quotes": [{"quote": "Bonjour"}],
+            })
+            run.save("final_answer", {
+                "reply_language": "French", "reply_translation_status": "translated",
+                "remaining_weak_points": [], "notices": [], "statements": [{"highlight": "Bonjour"}],
+                "incoming_highlights": ["Bonjour"],
+            })
+            run.save("11-final", {})
+
+        with (
+            patch.object(web.CodexRun, "from_environment", side_effect=lambda path, **_: web.Run(path)) as skill,
+            patch.object(web, "run_agent", side_effect=finish),
+        ):
+            status, result = self.request("POST", "/api/runs", {"email": "Bonjour", "method": "skill-pure"})
+            self.assertEqual(status, 202)
+            path = self.runs / result["run_id"]
+            deadline = time.monotonic() + 5
+            while True:
+                status, saved = self.request("GET", f"/api/runs/{path.name}")
+                if saved["status"] != "generating" or time.monotonic() >= deadline:
+                    break
+                time.sleep(0.01)
+            skill.assert_called_once_with(path, draft_only=True)
+
+        self.assertEqual(status, 200)
+        self.assertEqual(saved["status"], "complete")
+        self.assertEqual(saved["method"], "skill-pure")
+        self.assertEqual(saved["reply"]["copies"], copies)
+        self.assertEqual(saved["incoming"]["quotes"], [])
+        self.assertNotIn("statements", saved["evidence"])
+        self.assertNotIn("incoming_highlights", saved["evidence"])
 
 
 if __name__ == "__main__":

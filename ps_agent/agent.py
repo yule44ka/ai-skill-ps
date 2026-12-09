@@ -67,9 +67,7 @@ DRAFT_GUIDANCE = (
     "directly applies. For an invitation or process statement based on the template, use its "
     "source URL. Cite company data only if it materially supports the reply. The signature "
     "and subject are added separately. When review feedback is supplied, revise the previous "
-    "draft to address it and regenerate the evidence for the updated statements. Use only "
-    "customer-facing URLs present in sources, even when review feedback suggests another URL. "
-    "Use an applicable sourced URL or omit the unsupported referral. "
+    "draft to address it and regenerate the evidence for the updated statements. "
     "Set highlight to null for most statements and all boilerplate. Pick up to four substantive "
     "details that benefit from an evidence popup. For each, set highlight to a short contiguous "
     "phrase copied exactly from its statement, usually one to five words. Highlight the product, "
@@ -84,6 +82,24 @@ DRAFT_GUIDANCE = (
     "or use null if the English statement has no highlight or no direct short equivalent exists. "
     "Set localized.subject to null when "
     "preserve_subject is true. Otherwise, supply a localized reply subject."
+)
+DRAFT_LINK_GUIDANCE = (
+    "Use only customer-facing URLs present in sources, even when review feedback suggests "
+    "another URL. Use an applicable sourced URL or omit the unsupported referral."
+)
+NO_REPLY_LINKS = (
+    "Use plain text in both email versions. Omit URLs, web addresses, hyperlinks, and "
+    "citations from all customer-facing fields. Keep source URLs in internal evidence. "
+    "When official guidance supports a referral, name the verified team or channel and "
+    "describe how to find it by name."
+)
+REPLY_LINK = re.compile(
+    r"\[[^\]\n]+\]\([^\n)]+\)|\b(?:[a-z][a-z0-9+.-]*://|mailto:)[^\s<>]+"
+    r"|\bwww\.[^\s<>]+"
+    r"|\b[\w.%+\-]+@[\w-]+(?:\.[\w-]+)+\b"
+    r"|(?<![\w.-])[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|edu|gov|io|dev|de|uk)\b(?![.-][\w-])"
+    r"(?:/[^\s<>]*)?",
+    re.IGNORECASE,
 )
 
 
@@ -124,6 +140,8 @@ def save_json(destination: Path, value) -> None:
 
 
 class Run:
+    draft_only = False
+
     def __init__(self, path: Path):
         self.path = path
         self.calls = []
@@ -361,9 +379,20 @@ def index_sources(search: dict) -> list[dict]:
 
 
 def write_draft(run: Run, email: str, data: dict) -> Draft:
+    link_guidance = NO_REPLY_LINKS if run.draft_only else DRAFT_LINK_GUIDANCE
     for _ in range(2):
         try:
-            draft = run.structured(Draft, DRAFT_GUIDANCE, data)
+            draft = run.structured(Draft, f"{DRAFT_GUIDANCE}\n{link_guidance}", data)
+            if run.draft_only:
+                localized = draft.localized
+                fields = [draft.greeting, *(item.statement for item in draft.statements)]
+                if localized:
+                    fields.extend((
+                        localized.subject or "", localized.greeting, localized.closing,
+                        *localized.statements,
+                    ))
+                if any(REPLY_LINK.search(field) for field in fields):
+                    raise ValueError("Remove all customer-facing links from both drafts.")
             check_draft(draft, email, data["sources"])
             check_localization(draft, data["reply_language"], data["preserve_subject"])
             return draft
@@ -607,8 +636,17 @@ def run_agent(
         {"url": url, "title": title, "path": template_source["path"], "kind": "template_reference"}
         for title, url in re.findall(r"\[([^\[\]\n]+)\]\((https?://[^\s)]+)\)", template)
     ]
+    if run.draft_only:
+        # Keep the original subject in research and remove links from the reply subject.
+        subject = REPLY_LINK.sub("", subject).strip()
+        if not subject or subject.lower() == "re:":
+            subject, preserve_subject = reply_subject("")
     draft_data = {
-        **request, "route": route, "route_guidance": ROUTE_GUIDANCE[route],
+        **request, "subject": subject, "route": route, "route_guidance": (
+            "Address the request briefly. Give one next step through a verified official "
+            "channel, if available. Avoid implying any handoff has happened."
+            if run.draft_only and route == "not_ps" else ROUTE_GUIDANCE[route]
+        ),
         "reply_language": reply_language, "preserve_subject": preserve_subject,
         "template": template, "classification": classification, "facts": facts,
         "company_fact_sources": fact_sources,
@@ -622,6 +660,10 @@ def run_agent(
     )
 
     def review_draft(draft: Draft) -> Review:
+        link_guidance = NO_REPLY_LINKS if run.draft_only else (
+            "Recommend a replacement URL only if its exact value appears in sources. If no "
+            "suitable URL is listed, request official web research or suggest omitting it."
+        )
         return run.structured(
             Review,
             "Review the rendered_email, which includes the actual subject and signature. "
@@ -633,8 +675,7 @@ def run_agent(
             "service fit, missing useful questions, missed discovery call on the PS route, "
             "and unverified referrals. Inspect the claim-level evidence and check that "
             "the draft follows the template and acknowledges the customer's stated needs. "
-            "Recommend a replacement URL only if its exact value appears in sources. If no "
-            "suitable URL is listed, request official web research or suggest omitting it. "
+            f"{link_guidance} "
             "Report only material weaknesses. If the sources already support a rewrite, "
             "leave knowledge_queries empty and official_web_topic null. If more evidence "
             "is needed, give narrowly targeted local knowledge searches or one public "

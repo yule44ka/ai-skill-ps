@@ -1,0 +1,49 @@
+backend,task,aggregation,label,support,tp,fp,fn,precision,recall,f1
+main,request_class,micro,,10,9,1,1,0.9,0.9,0.9
+main,request_class,label,Consulting Partner Referral,0,0,1,0,0.0,0.0,0.0
+main,request_class,label,Needs Clarification,1,1,0,0,1.0,1.0,1.0
+main,request_class,label,PS / Consultancy,1,1,0,0,1.0,1.0,1.0
+main,request_class,label,PS / Custom Development,3,3,0,0,1.0,1.0,1.0
+main,request_class,label,PS / Deployment,2,2,0,0,1.0,1.0,1.0
+main,request_class,label,PS / Education,1,1,0,0,1.0,1.0,1.0
+main,request_class,label,Technical Support,2,1,0,1,1.0,0.5,0.6666666666666666
+main,request_class,macro,,10,,,,0.8571428571428571,0.7857142857142857,0.8095238095238095
+main,service,micro,,7,6,0,1,1.0,0.8571428571428571,0.9230769230769231
+main,service,label,AI Agents and Agentic Workflows Development,1,1,0,0,1.0,1.0,1.0
+main,service,label,Custom Plugin Development,2,2,0,0,1.0,1.0,1.0
+main,service,label,Productivity with IntelliJ IDEA Workshop,1,1,0,0,1.0,1.0,1.0
+main,service,label,TeamCity Deployment and Migration,3,2,0,1,1.0,0.6666666666666666,0.8
+main,service,macro,,7,,,,1.0,0.9166666666666666,0.95
+main,service,no_service_diagnostic,NaN,3,3,1,0,0.75,1.0,0.8571428571428571
+codex,request_class,micro,,10,9,1,1,0.9,0.9,0.9
+codex,request_class,label,Consulting Partner Referral,0,0,1,0,0.0,0.0,0.0
+codex,request_class,label,Needs Clarification,1,1,0,0,1.0,1.0,1.0
+codex,request_class,label,PS / Consultancy,1,1,0,0,1.0,1.0,1.0
+codex,request_class,label,PS / Custom Development,3,3,0,0,1.0,1.0,1.0
+codex,request_class,label,PS / Deployment,2,2,0,0,1.0,1.0,1.0
+codex,request_class,label,PS / Education,1,1,0,0,1.0,1.0,1.0
+codex,request_class,label,Technical Support,2,1,0,1,1.0,0.5,0.6666666666666666
+codex,request_class,macro,,10,,,,0.8571428571428571,0.7857142857142857,0.8095238095238095
+codex,service,micro,,7,6,0,1,1.0,0.8571428571428571,0.9230769230769231
+codex,service,label,AI Agents and Agentic Workflows Development,1,1,0,0,1.0,1.0,1.0
+codex,service,label,Custom Plugin Development,2,2,0,0,1.0,1.0,1.0
+codex,service,label,Productivity with IntelliJ IDEA Workshop,1,1,0,0,1.0,1.0,1.0
+codex,service,label,TeamCity Deployment and Migration,3,2,0,1,1.0,0.6666666666666666,0.8
+codex,service,macro,,7,,,,1.0,0.9166666666666666,0.95
+codex,service,no_service_diagnostic,NaN,3,3,1,0,0.75,1.0,0.8571428571428571
+codex-pure,request_class,micro,,10,9,1,1,0.9,0.9,0.9
+codex-pure,request_class,label,Consulting Partner Referral,0,0,1,0,0.0,0,0.0
+codex-pure,request_class,label,Needs Clarification,1,1,0,0,1.0,1.0,1.0
+codex-pure,request_class,label,PS / Consultancy,1,1,0,0,1.0,1.0,1.0
+codex-pure,request_class,label,PS / Custom Development,3,3,0,0,1.0,1.0,1.0
+codex-pure,request_class,label,PS / Deployment,2,2,0,0,1.0,1.0,1.0
+codex-pure,request_class,label,PS / Education,1,1,0,0,1.0,1.0,1.0
+codex-pure,request_class,label,Technical Support,2,1,0,1,1.0,0.5,0.6666666666666666
+codex-pure,request_class,macro,,10,,,,0.8571428571428571,0.7857142857142857,0.8095238095238095
+codex-pure,service,micro,,7,6,0,1,1.0,0.8571428571428571,0.9230769230769231
+codex-pure,service,label,AI Agents and Agentic Workflows Development,1,1,0,0,1.0,1.0,1.0
+codex-pure,service,label,Custom Plugin Development,2,2,0,0,1.0,1.0,1.0
+codex-pure,service,label,Productivity with IntelliJ IDEA Workshop,1,1,0,0,1.0,1.0,1.0
+codex-pure,service,label,TeamCity Deployment and Migration,3,2,0,1,1.0,0.6666666666666666,0.8
+codex-pure,service,macro,,7,,,,1.0,0.9166666666666666,0.95
+codex-pure,service,no_service_diagnostic,NaN,3,3,1,0,0.75,1.0,0.8571428571428571

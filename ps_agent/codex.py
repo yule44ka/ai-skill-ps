@@ -48,10 +48,13 @@ def verified_url(url: str, opened: set[str], *, official: bool) -> bool:
 
 
 class CodexRun(Run):
-    def __init__(self, path: Path, api_key: str, *, print_classification: bool = False):
+    def __init__(
+        self, path: Path, api_key: str, *, print_classification: bool = False, draft_only: bool = False,
+    ):
         super().__init__(path)
         self.api_key = api_key
         self.print_classification = print_classification
+        self.draft_only = draft_only
         self.executable = shutil.which("codex")
         if self.executable is None:
             raise CodexConfigurationError("Install the Codex CLI and make sure codex is on PATH.")
@@ -60,6 +63,7 @@ class CodexRun(Run):
     @classmethod
     def from_environment(
         cls, path: Path, env_file: Path = ROOT / ".env", *, print_classification: bool = False,
+        draft_only: bool = False,
     ) -> "CodexRun":
         settings = dotenv_values(env_file)
         key = next((value.strip() for value in (
@@ -70,7 +74,7 @@ class CodexRun(Run):
             raise CodexConfigurationError(
                 "Set CODEX_API_KEY or OPENAI_API_KEY in the environment or local .env file."
             )
-        return cls(path, key, print_classification=print_classification)
+        return cls(path, key, print_classification=print_classification, draft_only=draft_only)
 
     @cached_property
     def client(self) -> OpenAI:

@@ -1,8 +1,10 @@
 """Run with python -m ps_agent EMAIL.txt."""
 
 import argparse
+import json
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from dotenv import load_dotenv
 from openai import OpenAIError
@@ -16,7 +18,11 @@ def main() -> int:
     parser.add_argument("email", help="UTF-8 email text file, or - for standard input")
     parser.add_argument("--subject", help="Original email subject (overrides the input header)")
     parser.add_argument("--company", help="Public company name or bare domain for web research")
-    parser.add_argument("--codex", action="store_true", help="Run the API-key Codex skill")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--codex", action="store_true", help="Run the API-key Codex skill")
+    mode.add_argument(
+        "--codex-pure", action="store_true", help="Print only link-free Codex email drafts",
+    )
     parser.add_argument("--env-file", type=Path, default=ROOT / ".env", help="Local API key file")
     args = parser.parse_args()
     try:
@@ -29,11 +35,22 @@ def main() -> int:
     if args.subject and len(args.subject.splitlines()) != 1:
         parser.error("The subject must be a single line.")
     subject, preserve_subject = reply_subject(email, args.subject)
-    if not args.codex:
+    if not (args.codex or args.codex_pure):
         load_dotenv(args.env_file)
-    path = new_run_path()
-    print(f"Local run: {path}", flush=True)
     try:
+        if args.codex_pure:
+            with TemporaryDirectory(prefix="ps-codex-draft-") as directory:
+                path = Path(directory)
+                run = CodexRun.from_environment(path, args.env_file, draft_only=True)
+                run_agent(run, email, subject, args.company, preserve_subject=preserve_subject)
+                evidence = json.loads((path / "final_answer.json").read_text(encoding="utf-8"))
+                print((path / "final_email.txt").read_text(encoding="utf-8"), end="")
+                if evidence["reply_translation_status"] == "translated":
+                    print("\nEnglish version\n")
+                    print((path / "final_email_en.txt").read_text(encoding="utf-8"), end="")
+            return 0
+        path = new_run_path()
+        print(f"Local run: {path}", flush=True)
         if args.codex:
             run = CodexRun.from_environment(path, args.env_file, print_classification=True)
             save_json(path / "generation_method.json", {"method": "skill"})

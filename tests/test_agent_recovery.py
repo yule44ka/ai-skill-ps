@@ -12,7 +12,8 @@ from pydantic import ValidationError
 from ps_agent.agent import DraftValidationError, ModelOutputError, Run, run_agent
 from ps_agent.knowledge import SNAPSHOT
 from ps_agent.models import (
-    Assessment, Draft, EmailTranslation, Insight, ResearchPlan, Review, Statement, assessment_schema,
+    Assessment, Draft, EmailTranslation, Insight, LocalizedDraft, ResearchPlan, Review, Statement,
+    assessment_schema,
 )
 
 EMAIL = "Our existing TeamCity builds fail after an upgrade."
@@ -148,6 +149,39 @@ class DraftRecoveryTest(unittest.TestCase):
     def test_template_url_can_support_a_revised_reply(self):
         evidence = self.run_fixture(review=REVISE, revised_draft=support_reply(TEMPLATE_URL))
         self.assertEqual(evidence["review_status"], "reviewed")
+        self.assertEqual(evidence["statements"][0]["sources"][0]["url"], TEMPLATE_URL)
+
+    def test_draft_only_keeps_evidence_and_rejects_a_link_in_the_localized_revision(self):
+        first_draft = FIRST_DRAFT.model_copy(update={
+            "statements": [FIRST_DRAFT.statements[0].model_copy(update={
+                "statement": "Please contact TeamCity Support.",
+                "source_urls": [TEMPLATE_URL],
+            })],
+            "localized": LocalizedDraft(
+                subject=None, greeting="Bonjour,",
+                statements=["Veuillez contacter l’assistance TeamCity."], closing="Cordialement,",
+            ),
+        })
+        revised = first_draft.model_copy(update={
+            "localized": first_draft.localized.model_copy(update={
+                "statements": ["Veuillez consulter [l’assistance TeamCity](/support)."],
+            }),
+        })
+        run = FixtureRun(
+            self.path, first_draft=first_draft, review=REVISE, revised_draft=revised,
+            message_language="French", reply_language="French",
+        )
+        run.draft_only = True
+        run_agent(run, EMAIL, f"Re: TeamCity {TEMPLATE_URL}", None)
+
+        original = (self.path / "final_email.txt").read_text(encoding="utf-8")
+        english = (self.path / "final_email_en.txt").read_text(encoding="utf-8")
+        self.assertIn("Subject: Re: TeamCity\n", original)
+        self.assertNotIn(TEMPLATE_URL, english)
+        self.assertIn("Veuillez contacter l’assistance TeamCity.", original)
+        self.assertIn("Please contact TeamCity Support.", english)
+        self.assertEqual(run.attempted_repairs, 1)
+        evidence = json.loads((self.path / "final_answer.json").read_text(encoding="utf-8"))
         self.assertEqual(evidence["statements"][0]["sources"][0]["url"], TEMPLATE_URL)
 
     def test_rejected_revision_retains_first_draft_and_review(self):
