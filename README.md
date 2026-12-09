@@ -74,7 +74,7 @@ Selecting a highlight in the draft shows the service reference and the excerpts 
 
 ## Evaluation
 
-In the [latest recorded comparison](evaluations/20261209-draft-review/README.md), each mode processed the same 10 original `message_text` values once, using the same snapshot and model settings. The predictions were scored against the manual labels. Service exact match requires the entire set of predicted services to match, including empty sets for `NaN`. Joint exact match requires both the request class and service set to match.
+In the [final comparison](evaluations/20261209-draft-review/README.md), each mode processed the same 10 original `message_text` values once, using the same snapshot and model settings. The predictions were scored against the manual labels. Service exact match requires the entire set of predicted services to match, including empty sets for `NaN`. Joint exact match requires both the request class and service set to match.
 
 | Metric | Agent | Codex Skill | Codex Skill (Draft Only) |
 | --- | ---: | ---: | ---: |
@@ -91,7 +91,7 @@ Both Codex modes selected the IntelliJ IDEA workshop for email 06, which asked f
 
 I built **Codex Skill (Draft Only)** because I suspected that finding and verifying links for the reply might add time and API cost to the original Codex Skill. The draft-only mode averaged **8.4 seconds less per email** and cost **about $0.01 less across the batch**. The modes also differed in their draft and review behavior. Isolating the effect of links would require a comparison that changes only the link requirement.
 
-[Per-email results](evaluations/20261209-draft-review/email_runs.csv) · [Run summary](evaluations/20261209-draft-review/run_summary.csv) · [Earlier comparisons](evaluations/)
+[Per-email results](evaluations/20261209-draft-review/email_runs.csv) · [Run summary](evaluations/20261209-draft-review/run_summary.csv)
 
 ## Repository layout and maintenance
 
