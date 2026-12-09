@@ -1,6 +1,10 @@
 # JetBrains Professional Services Email Assistant
 
-A local app that classifies incoming customer emails, matches requests to JetBrains Professional Services, and drafts a first reply in the sender's language. The app produces drafts for review and leaves sending to the user.
+## TL;DR
+
+This local app uses GPT-6 Luna and an indexed JetBrains knowledge base to classify customer emails, match them to Professional Services, and draft first replies in the sender's language. One interface lets you switch between Agent, Codex Skill, and Codex Skill (Draft Only). [Set up and launch the app](#setup-and-launch).
+
+I would choose **Agent** because I can customize its retrieval, routing, and review stages directly in Python. On the 10 hand-labeled test emails, Agent averaged **33.9 seconds per email** and cost an estimated **$0.117 for the full batch**. Compared with the two Codex modes, that saved about **44–52 seconds per email** and **58–60% in estimated API costs**. Agent also matched the full service set on all 10 emails. [Evaluation results](#evaluation).
 
 ## Dataset and knowledge base
 
