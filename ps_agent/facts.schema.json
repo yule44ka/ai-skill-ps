@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Customer Request Facts",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["facts"],
+  "properties": {
+    "facts": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/fact"}
+    }
+  },
+  "$defs": {
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "category", "key", "value"],
+      "properties": {
+        "id": {"type": "string"},
+        "category": {
+          "type": "string",
+          "enum": [
+            "sender", "organization", "current_state", "past_events", "problems",
+            "goals", "requested_actions", "requirements", "preferences",
+            "constraints", "timeline", "commercial", "other"
+          ]
+        },
+        "key": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "entity": {"type": ["string", "null"]},
+        "value": {"type": ["string", "number", "boolean"]},
+        "unit": {"type": ["string", "null"]},
+        "qualifiers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "exact", "approximate", "minimum", "maximum", "preferred",
+              "required", "uncertain", "conditional"
+            ]
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/evidence"}
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"key": {"const": "willingness_to_pay"}}},
+          "then": {
+            "properties": {
+              "category": {"const": "commercial"},
+              "value": {
+                "enum": [
+                  "willing_to_pay", "limited_budget", "co_funding", "free_requested",
+                  "free_only", "equity", "negotiable", "unwilling_to_pay"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quote"],
+      "properties": {
+        "quote": {"type": "string", "minLength": 1},
+        "start_offset": {"type": "integer", "minimum": 0},
+        "end_offset": {"type": "integer", "minimum": 0}
+      },
+      "dependentRequired": {
+        "start_offset": ["end_offset"],
+        "end_offset": ["start_offset"]
+      }
+    }
+  }
+}

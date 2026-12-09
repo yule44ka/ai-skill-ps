@@ -26,3 +26,8 @@ __pycache__/
 # Professional Services crawler staging, backup, and lock
 /data/.professional-services-*/
 /data/.professional-services.lock
+/data/professional-services/.knowledge-base/
+
+# Local email drafting runs and agent environment
+/.ps-agent-runs/
+/.venv-llamaindex/

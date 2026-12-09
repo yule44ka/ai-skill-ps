@@ -11,6 +11,7 @@ import posixpath
 from pathlib import Path
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -615,6 +616,16 @@ def snapshot_index(manifest):
     return "\n".join(rows)
 
 
+def build_knowledge_base(stage):
+    agent_python = ROOT / ".venv-llamaindex" / "bin" / "python"
+    python = str(agent_python) if agent_python.is_file() else sys.executable
+    subprocess.run(
+        [python, "-m", "ps_agent.knowledge", "--snapshot", str(stage.resolve())],
+        cwd=ROOT,
+        check=True,
+    )
+
+
 def publish(output):
     output.parent.mkdir(parents=True, exist_ok=True)
     backup = output.parent / ".professional-services-backup"
@@ -633,6 +644,7 @@ def publish(output):
                 manifest = crawl(stage, Crawler(stack))
             write_text(stage, Path("manifest.json"), json.dumps(manifest, ensure_ascii=False, indent=2))
             write_text(stage, Path("README.md"), snapshot_index(manifest))
+            build_knowledge_base(stage)
             if output.exists():
                 output.rename(backup)
             try:

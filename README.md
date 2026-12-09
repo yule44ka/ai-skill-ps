@@ -22,7 +22,7 @@ python3 -m venv .venv
 
 ## Refresh the snapshot
 
-Run from the repository root:
+Set up the crawler and email agent environments, then run from the repository root:
 
 ```bash
 .venv/bin/python scripts/refresh_ps.py
@@ -43,4 +43,98 @@ The crawler follows JetBrains sitemaps and links related to Professional Service
 
 Markdown links point to local copies when available. External links, including quote forms, still open on JetBrains sites. Keep the original PDFs and DOCX files for visual layouts and legal wording. PDF Markdown uses the text layer and may omit information carried only by images or charts.
 
-A successful refresh replaces the generated snapshot. If downloading, parsing, or publishing fails, the crawler exits with a nonzero status and preserves the previous snapshot.
+A successful refresh builds the local search index and publishes it alongside the
+new snapshot. If downloading, parsing, indexing, or publishing fails, the crawler
+exits with a nonzero status and preserves the previous snapshot and index.
+
+## Run the email drafting agent
+
+Use Python 3.12 and set `OPENAI_API_KEY` in the repository's `.env` file.
+Install the agent's dependencies in a dedicated environment.
+
+```bash
+python3.12 -m venv .venv-llamaindex
+.venv-llamaindex/bin/python -m pip install -r requirements-agent.txt
+.venv-llamaindex/bin/python -m ps_agent /path/to/email.txt
+```
+
+To use the browser interface, run the local server from the repository root.
+
+```bash
+.venv-llamaindex/bin/python -m ps_agent.web
+```
+
+Open [the email reply interface](http://127.0.0.1:8765), paste the incoming email,
+and select **Generate reply**. The incoming email is locked for the run. The
+request class and service matches appear as soon as the agent saves them, before
+the draft is ready. Both panes have **Original** and **English** switches. The agent
+highlights a few short, non-overlapping phrases. Select one to read its explanation
+and sources. When public research confirms a company mentioned in the email, its
+highlight can include a brief company description and a link to the source.
+Language detection uses the current request. When it is in English, both views
+reuse the source text and the same reply without a translation call. Quoted
+history and signatures do not change the language of the current request.
+
+Select **Edit reply** in either language, then **Sync languages** to carry the edits
+to the other copy, translating only when needed. Sync saves both copies together in the
+run's `synced_reply.json`. Evidence highlights on the reply apply to unchanged
+passages from the generated draft. Select **Start over** to work on another email.
+Reloading the page reopens the current run and its last saved reply. If automatic
+review or revision cannot finish, the last draft that passed evidence and language
+validation remains available with a review note. If English translation of the
+incoming email fails, its original text, evidence, and both reply versions remain
+available. A valid incoming translation remains available when some evidence
+excerpts cannot be matched. Those highlights are shown only in the original view.
+
+**Time spent** includes generation, sync attempts, and any translation recovery. **Est. API cost**
+uses recorded token and web-search usage and the published [OpenAI API rates](https://developers.openai.com/api/docs/pricing).
+The estimate can differ from billed costs. Older runs can show a partial estimate
+when tool calls or sync usage were unavailable in their trace.
+
+### Command-line input and run files
+
+Pass a UTF-8 text email or use `-` to read it from standard input. Include the
+original `Subject:` header or pass `--subject`. Use `--company` to supply a
+public company name or domain when the sender's organization is hard to infer.
+
+The agent uses GPT-6 Luna with medium reasoning effort. It researches the sender's
+company through public web search when the organization can be identified, and
+searches a saved LlamaIndex BM25 index of the Professional Services Markdown.
+The first run initializes a missing index. Later runs load it from the Git-ignored
+`data/professional-services/.knowledge-base/` directory. The refresh command builds
+the replacement index automatically. To initialize the current snapshot before
+drafting an email, run `.venv-llamaindex/bin/python -m ps_agent.knowledge`.
+The model uses the retrieved excerpts, annotation guide, and reply templates to
+draft and review a reply. Email text is sent to the OpenAI API for drafting. Company
+web searches receive the public company name or domain as input.
+
+Each run writes to a new Git-ignored directory under `.ps-agent-runs/`.
+
+- `initial_email.txt` preserves the incoming email and `initial_email_en.txt`
+  contains its English version. The `*-initial-email-alignment.json` artifact
+  uses a shared ID for each original evidence quote and its English excerpt.
+- `final_email.txt` contains the reply in the sender's language. The original
+  subject is preserved when supplied.
+- `final_email_en.txt` contains the English editing copy.
+- Internal research, facts, analysis, candidate replies, labels, and review notes
+  use English. Evidence quotes retain the sender's original wording, and names,
+  source titles, and original subjects are preserved.
+- `final_answer.json` aligns the two versions of each substantive reply statement
+  and references their shared quote IDs, both excerpts, sources, and a concise
+  rationale. It records the selected `incoming_highlights` and each marked reply
+  statement's `highlight`. Reply offsets are relative to the statement. Check `review_status` and
+  `remaining_weak_points` before using the draft.
+- Numbered JSON files capture research, request analysis, labels, extracted facts,
+  routing, drafting, and review. Company research records cited public organization
+  facts. Email analysis classifies the request and filters unverifiable highlights.
+  The `email-facts` stage extracts facts from the sender's message after saving the
+  classification. The `fact-finalization` stage combines both sets and validates them against
+  [Customer Request Facts](ps_agent/facts.schema.json). The separate `routing`
+  stage then uses the request class to select PS, clarification, or non-PS.
+  Email quotes use zero-based character offsets with an exclusive end when the
+  quote occurs once. For public facts, `fact_sources.json` maps each fact ID to
+  the supporting website links, and the research JSON retains the cited summary.
+- `trace.jsonl` records stage timings, outcomes, and model metadata. Run files
+  may contain customer details. The agent produces drafts only.
+
+Run the agent tests with `.venv-llamaindex/bin/python -m unittest discover -s tests`.

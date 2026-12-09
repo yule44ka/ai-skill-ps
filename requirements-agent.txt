@@ -1,0 +1,6 @@
+llama-index-core>=0.14,<0.15
+llama-index-retrievers-bm25>=0.6,<0.7
+openai>=3.66,<4
+pydantic>=2.8,<3
+jsonschema>=4.22,<5
+python-dotenv>=1,<2

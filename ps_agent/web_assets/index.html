@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email Reply Assistant</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="workspace-header">
+      <h1>Email Reply Assistant</h1>
+      <button id="generate" class="primary" type="button" disabled>Generate reply <span aria-hidden="true">→</span></button>
+      <button id="reset" type="button" hidden>Start over</button>
+    </header>
+
+    <section class="classification" aria-label="Classification and run metrics">
+      <dl class="classification-labels">
+        <div>
+          <dt>Request class</dt>
+          <dd id="request-class">Awaiting email</dd>
+        </div>
+        <div>
+          <dt>Service match</dt>
+          <dd id="service-match">Awaiting email</dd>
+        </div>
+      </dl>
+      <div id="run-details" class="run-details" hidden>
+        <dl id="run-metrics" class="run-metrics" aria-label="Run metrics">
+          <div>
+            <dt>Time spent</dt>
+            <dd id="run-time">—</dd>
+          </div>
+          <div>
+            <dt>Est. API cost</dt>
+            <dd id="run-cost">—</dd>
+          </div>
+        </dl>
+        <span id="run-id" class="run-id"></span>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="pane" aria-labelledby="incoming-label">
+        <header class="pane-header">
+          <h2 id="incoming-label">Incoming email</h2>
+          <div class="languages" role="group" aria-label="Incoming email language" data-pane="incoming">
+            <button type="button" data-language="original" aria-pressed="true" disabled>Original</button>
+            <button type="button" data-language="english" aria-pressed="false" disabled>English</button>
+          </div>
+        </header>
+        <textarea id="incoming-text" aria-label="Incoming email text" placeholder="Paste the email you received…" spellcheck="false"></textarea>
+        <div id="incoming-preview" class="message" hidden></div>
+        <footer class="pane-footer">
+          <span id="incoming-caption">Include the subject line if available.</span>
+        </footer>
+      </section>
+
+      <section class="pane" aria-labelledby="reply-label">
+        <header class="pane-header">
+          <h2 id="reply-label">Draft reply</h2>
+          <div class="languages" role="group" aria-label="Draft reply language" data-pane="reply">
+            <button type="button" data-language="original" aria-pressed="true" disabled>Original</button>
+            <button type="button" data-language="english" aria-pressed="false" disabled>English</button>
+          </div>
+        </header>
+        <div id="reply-placeholder" class="placeholder">Your generated reply will appear here.</div>
+        <div id="reply-preview" class="message" hidden></div>
+        <textarea id="reply-text" aria-label="Edit draft reply" hidden></textarea>
+        <footer class="pane-footer">
+          <span id="reply-caption" hidden></span>
+          <div class="reply-actions" id="reply-actions" hidden>
+            <button id="edit" type="button">Edit reply</button>
+            <button id="sync" class="primary" type="button" disabled>Sync languages</button>
+          </div>
+        </footer>
+      </section>
+    </div>
+
+    <div class="workspace-notices">
+      <p id="status" role="status"></p>
+      <button id="retry" type="button" hidden>Resume checking</button>
+      <details id="review" hidden>
+        <summary>Draft and run notes</summary>
+        <ul id="review-points"></ul>
+      </details>
+    </div>
+  </main>
+
+  <dialog id="evidence-dialog" aria-labelledby="evidence-title">
+    <div class="dialog-header">
+      <h2 id="evidence-title">Evidence</h2>
+      <form method="dialog">
+        <button type="submit" class="close" aria-label="Close evidence" autofocus>×</button>
+      </form>
+    </div>
+    <div id="evidence-content" class="dialog-content"></div>
+  </dialog>
+</body>
+</html>
