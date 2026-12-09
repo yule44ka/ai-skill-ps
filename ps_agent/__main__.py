@@ -1,14 +1,13 @@
 """Run with python -m ps_agent EMAIL.txt."""
 
 import argparse
-import os
 import sys
 from pathlib import Path
 
-from dotenv import dotenv_values, load_dotenv
+from dotenv import load_dotenv
 from openai import OpenAIError
 
-from .agent import ROOT, Run, new_run_path, reply_subject, run_agent
+from .agent import ROOT, Run, new_run_path, reply_subject, run_agent, save_json
 from .codex import CodexRun
 
 
@@ -30,20 +29,16 @@ def main() -> int:
     if args.subject and len(args.subject.splitlines()) != 1:
         parser.error("The subject must be a single line.")
     subject, preserve_subject = reply_subject(email, args.subject)
-    if args.codex:
-        settings = dotenv_values(args.env_file)
-        key = next((value.strip() for value in (
-            os.environ.get("CODEX_API_KEY"), os.environ.get("OPENAI_API_KEY"),
-            settings.get("CODEX_API_KEY"), settings.get("OPENAI_API_KEY"),
-        ) if value and value.strip()), None)
-        if key is None:
-            parser.error("Set CODEX_API_KEY or OPENAI_API_KEY in the environment or local .env file.")
-    else:
+    if not args.codex:
         load_dotenv(args.env_file)
     path = new_run_path()
     print(f"Local run: {path}", flush=True)
     try:
-        run = CodexRun(path, key) if args.codex else Run(path)
+        if args.codex:
+            run = CodexRun.from_environment(path, args.env_file, print_classification=True)
+            save_json(path / "generation_method.json", {"method": "skill"})
+        else:
+            run = Run(path)
         run_agent(run, email, subject, args.company, preserve_subject=preserve_subject)
     except (OSError, ValueError, OpenAIError) as error:
         print(f"Email draft failed: {error}", file=sys.stderr)

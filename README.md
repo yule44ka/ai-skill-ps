@@ -64,10 +64,14 @@ To use the browser interface, run the local server from the repository root.
 .venv-llamaindex/bin/python -m ps_agent.web
 ```
 
-Open [the email reply interface](http://127.0.0.1:8765), paste the incoming email,
-and select **Generate reply**. The incoming email is locked for the run. The
-request class and service matches appear as soon as the agent saves them, before
-the draft is ready. Both panes have **Original** and **English** switches. The agent
+Open [the email reply interface](http://127.0.0.1:8765) and paste the incoming
+email. Choose **Agent** for the original workflow or **Codex Skill** for the
+API-key Codex workflow, then select **Generate reply**. The interface saves the
+method with the run and uses it when syncing translations. For Codex Skill
+setup, see [Run the Codex email skill](#run-the-codex-email-skill).
+
+The incoming email is locked for the run. The request class and service matches
+appear as soon as the workflow saves them, before the draft is ready. Both panes have **Original** and **English** switches. The agent
 highlights a few short, non-overlapping phrases. Select one to read its explanation
 and sources. When public research confirms a company mentioned in the email, its
 highlight can include a brief company description and a link to the source.
@@ -143,9 +147,9 @@ Run the agent tests with `.venv-llamaindex/bin/python -m unittest discover -s te
 
 The [Professional Services email skill](.agents/skills/professional-services-email/SKILL.md)
 uses the same local knowledge base, labels, routing, email templates, and review
-stages. It runs headlessly with the Codex CLI, GPT-6 Luna, and medium reasoning.
-Install the agent's Python dependencies as above and make sure `codex` is on
-your PATH. Use a current CLI with support for `codex exec --ephemeral`.
+stages. Both the browser and terminal use the Codex CLI with GPT-6 Luna and
+medium reasoning. Install the agent's Python dependencies as above and make
+sure `codex` is on your PATH. Use a current CLI with support for `codex exec --ephemeral`.
 
 Set `CODEX_API_KEY` or `OPENAI_API_KEY` in your environment or in the repository's
 Git-ignored `.env`. You can reuse an existing local key file with `--env-file`.

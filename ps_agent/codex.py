@@ -9,6 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
+from dotenv import dotenv_values
 from openai import OpenAI, pydantic_function_tool
 from pydantic import ValidationError
 
@@ -17,6 +18,10 @@ from .models import Output, Text
 
 WORKFLOW = ROOT / ".agents/skills/professional-services-email/references/workflow.md"
 JETBRAINS_DOMAINS = ("jetbrains.com", "jetbrains.org", "jetbrains.net")
+
+
+class CodexConfigurationError(ValueError):
+    pass
 
 
 class WebSource(Output):
@@ -43,13 +48,29 @@ def verified_url(url: str, opened: set[str], *, official: bool) -> bool:
 
 
 class CodexRun(Run):
-    def __init__(self, path: Path, api_key: str):
+    def __init__(self, path: Path, api_key: str, *, print_classification: bool = False):
         super().__init__(path)
         self.api_key = api_key
+        self.print_classification = print_classification
         self.executable = shutil.which("codex")
         if self.executable is None:
-            raise OSError("Install the Codex CLI and make sure codex is on PATH.")
+            raise CodexConfigurationError("Install the Codex CLI and make sure codex is on PATH.")
         self.instructions = WORKFLOW.read_text(encoding="utf-8")
+
+    @classmethod
+    def from_environment(
+        cls, path: Path, env_file: Path = ROOT / ".env", *, print_classification: bool = False,
+    ) -> "CodexRun":
+        settings = dotenv_values(env_file)
+        key = next((value.strip() for value in (
+            os.environ.get("CODEX_API_KEY"), os.environ.get("OPENAI_API_KEY"),
+            settings.get("CODEX_API_KEY"), settings.get("OPENAI_API_KEY"),
+        ) if value and value.strip()), None)
+        if key is None:
+            raise CodexConfigurationError(
+                "Set CODEX_API_KEY or OPENAI_API_KEY in the environment or local .env file."
+            )
+        return cls(path, key, print_classification=print_classification)
 
     @cached_property
     def client(self) -> OpenAI:
@@ -57,7 +78,7 @@ class CodexRun(Run):
 
     def stage(self, name, operation):
         result = super().stage(name, operation)
-        if name == "classification":
+        if self.print_classification and name == "classification":
             print(f"Request class: {result['request_class']}", flush=True)
             print(f"PS service: {result['ps_service']}", flush=True)
         return result

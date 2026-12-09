@@ -20,6 +20,7 @@ from .agent import (
     ROOT, RUNS, AssessmentValidationError, DraftValidationError, ModelOutputError, Run,
     new_run_path, reply_subject, run_agent, save_json,
 )
+from .codex import CodexConfigurationError, CodexRun
 from .metrics import run_metrics, trace_event
 from .models import ReplyTranslation, is_english_language
 
@@ -51,6 +52,15 @@ def artifact(path: Path, stage: str):
     return read_json(file) if file else None
 
 
+def generation_method(path: Path) -> str:
+    metadata = path / "generation_method.json"
+    return read_json(metadata)["method"] if metadata.exists() else "agent"
+
+
+def create_run(path: Path) -> Run:
+    return CodexRun.from_environment(path) if generation_method(path) == "skill" else Run(path)
+
+
 def draft_copies(path: Path) -> dict:
     synced = path / "synced_reply.json"
     if synced.exists():
@@ -74,7 +84,7 @@ def sync_reply(path: Path, source: str, text: str, revision: int) -> dict:
         target = "english" if source == "original" else "original"
         translation = text
         if not is_english_language(language):
-            run = Run(path)
+            run = create_run(path)
             event["model_calls"] = run.calls
             data = {
                 "source_language": language if source == "original" else "English",
@@ -122,6 +132,8 @@ def sync_reply(path: Path, source: str, text: str, revision: int) -> dict:
 
 
 def error_text(error: Exception) -> str:
+    if isinstance(error, CodexConfigurationError):
+        return str(error)
     if isinstance(error, AssessmentValidationError):
         return "The request classification could not be validated. You can retry with the saved email."
     if isinstance(error, DraftValidationError):
@@ -149,7 +161,7 @@ class DraftServer(ThreadingHTTPServer):
         try:
             with trace_event(path, "generation", started=self.active[path.name]):
                 subject, preserve = reply_subject(email)
-                run_agent(Run(path), email, subject, None, preserve_subject=preserve)
+                run_agent(create_run(path), email, subject, None, preserve_subject=preserve)
         except Exception as error:
             logging.exception("Draft generation failed for %s", path.name)
             original = path / "initial_email.txt"
@@ -196,24 +208,25 @@ class Handler(BaseHTTPRequestHandler):
     def run_status(self, path: Path) -> dict:
         started = self.server.active.get(path.name)
         metrics = run_metrics(path, started=started)
-        classification = artifact(path, "classification")
+        details = {
+            "method": generation_method(path),
+            "classification": artifact(path, "classification"),
+            "metrics": metrics,
+        }
         if started is not None:
-            return {"status": "generating", "classification": classification, "metrics": metrics}
+            return {"status": "generating", **details}
         if artifact(path, "final") is None:
             failure = path / "web_failure.json"
             error = read_json(failure)["error"] if failure.exists() else "This run did not finish."
             original = path / "initial_email.txt"
             return {
-                "status": "failed", "error": error, "classification": classification,
-                "metrics": metrics,
+                "status": "failed", "error": error, **details,
                 "original": read_email(original) if original.exists() else None,
             }
         alignment = artifact(path, "initial-email-alignment") or artifact(path, "original-email-alignment")
         english_file = alignment["english_file"]
         return {
-            "status": "complete",
-            "classification": classification,
-            "metrics": metrics,
+            "status": "complete", **details,
             "incoming": {
                 "language": alignment["message_language"],
                 "original": read_email(path / alignment["original_file"]),
@@ -270,7 +283,12 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(email, str) or not email.strip():
                 self.send_json(400, {"error": "Paste an email before generating a reply."})
                 return
+            method = body.get("method", "agent")
+            if method not in ("agent", "skill"):
+                self.send_json(400, {"error": "Choose Agent or Codex Skill."})
+                return
             run = new_run_path()
+            save_json(run / "generation_method.json", {"method": method})
             self.server.active[run.name] = monotonic()
             self.server.worker.submit(self.server.generate, run, email)
             self.send_json(202, {"run_id": run.name})

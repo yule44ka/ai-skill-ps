@@ -3,6 +3,7 @@
 const byId = (id) => document.getElementById(id);
 const incomingText = byId("incoming-text");
 const replyText = byId("reply-text");
+const methodSelect = byId("generation-method");
 const dialog = byId("evidence-dialog");
 const languageButtons = [...document.querySelectorAll("[data-language]")];
 const otherLanguage = (language) => language === "original" ? "english" : "original";
@@ -109,6 +110,7 @@ function updateControls() {
   const languageName = language === "english" ? "English" : state.evidence?.reply_language;
   caption.textContent = isDirty(language) ? languageName + " · Unsynced edits" : languageName ?? "";
 
+  methodSelect.disabled = pending || ready;
   byId("generate").hidden = ready;
   byId("generate").disabled = pending || !incomingText.value.trim();
   byId("reset").hidden = !ready;
@@ -344,6 +346,7 @@ async function checkRun() {
       return;
     }
     failures = 0;
+    methodSelect.value = result.method ?? "agent";
     state.classification = result.classification;
     state.metrics = result.metrics ?? null;
     if (result.status === "complete") {
@@ -369,7 +372,10 @@ async function generate() {
   status("Analyzing and classifying email…");
   updateControls();
   try {
-    const result = await api("/api/runs", { email: incomingText.value });
+    const result = await api("/api/runs", {
+      email: incomingText.value,
+      method: methodSelect.value,
+    });
     state.runId = result.run_id;
     rememberRun(state.runId);
     updateControls();
