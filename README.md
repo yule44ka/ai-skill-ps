@@ -2,6 +2,10 @@
 
 [Browse the snapshot](data/professional-services/README.md) · [Service catalog (JSON)](data/professional-services/catalog.json) · [Source manifest](data/professional-services/manifest.json)
 
+## Email dataset
+
+Use the [annotation guide](email-labels.md) when labeling requests in the [email dataset](email_dataset.csv).
+
 ## Set up the crawler
 
 On macOS or Linux with Python 3.9 or later:
