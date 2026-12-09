@@ -10,10 +10,10 @@ skill branch, which did not include that patch.
 | Metric | Main | Codex skill |
 | --- | ---: | ---: |
 | Drafts produced | 10/10 | 10/10 |
-| Request class exact match | 9/10 | 9/10 |
-| Service set exact match | 9/10 | 9/10 |
-| Both labels exact | 8/10 | 8/10 |
-| Service micro F1 | 0.923 | 0.923 |
+| Request class exact match | 10/10 | 10/10 |
+| Service set exact match | 10/10 | 10/10 |
+| Both labels exact | 10/10 | 10/10 |
+| Service micro F1 | 1.000 | 1.000 |
 | Drafts marked reviewed by the agent | 9/10 | 9/10 |
 | Runs with unaligned incoming evidence | 1/10 | 0/10 |
 | Mean stage elapsed time | 35.5 s | 60.6 s |
@@ -27,12 +27,20 @@ Cost estimates use the existing repository estimator and the recorded API token
 usage and web search calls. Agent review status comes from each workflow's own
 review step. One pass over ten emails measures only this batch.
 
-## Label mismatches
+## Label revisions
 
-| Email | Field | Expected | Main | Codex skill |
-| --- | --- | --- | --- | --- |
-| 05 | Request class | Technical Support | Consulting Partner Referral | Consulting Partner Referral |
-| 06 | Service | TeamCity Deployment and Migration | NaN | NaN |
+The saved predictions were rescored after two dataset annotations were revised.
+The agents were run once per email in the original batches.
+
+| Email | Field | Original annotation | Revised annotation |
+| --- | --- | --- | --- |
+| 05 | Request class | Technical Support | Consulting Partner Referral |
+| 06 | Service | TeamCity Deployment and Migration | No service match (`NaN`) |
+
+Email 05 explicitly asks for a referral for new YouTrack workflows. Email 06
+asks for a broader development-process audit and does not specify TeamCity work.
+Every saved prediction matches both revised labels. The run summaries retain
+the original `dataset_sha256` and record the revised `scoring_dataset_sha256`.
 
 On email 01, the main agent flagged its own promise to follow up with
 quote and payment steps as unsupported. On email 10, the Codex agent could

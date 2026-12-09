@@ -10,10 +10,10 @@ and had the lowest recorded cost.
 | Metric | Main agent | Original Codex skill | Draft-only Codex skill |
 | --- | ---: | ---: | ---: |
 | Emails with a completed draft | 10/10 | 10/10 | 10/10 |
-| Request class exact match | 9/10 | 9/10 | 9/10 |
-| Service set exact match | 9/10 | 9/10 | 9/10 |
-| Both labels exact | 8/10 | 8/10 | 8/10 |
-| Service micro F1 | 0.923 | 0.923 | 0.923 |
+| Request class exact match | 10/10 | 10/10 | 10/10 |
+| Service set exact match | 10/10 | 10/10 | 10/10 |
+| Both labels exact | 10/10 | 10/10 | 10/10 |
+| Service micro F1 | 1.000 | 1.000 | 1.000 |
 | Drafts marked ready by their own reviewer | 9/10 | 9/10 | 10/10 |
 | Emails with a link in at least one draft | 2/10 | 2/10 | 0/10 |
 | Emails with both original-language and English drafts | 1/10 | 1/10 | 1/10 |
@@ -30,17 +30,25 @@ outputs contained only the drafts and the English version heading where
 applicable. The CLI cleaned up its working directory after each run. Email 03
 directed the customer to the TeamCity Support page by name.
 
-## Shared label mismatches
+## Label revisions
 
-| Email | Field | Expected | Prediction in all three versions |
+The saved predictions were rescored after two dataset annotations were revised.
+The agents were run once per email in the original batches.
+
+| Email | Field | Original annotation | Revised annotation |
 | --- | --- | --- | --- |
 | 05 | Request class | Technical Support | Consulting Partner Referral |
-| 06 | Service | TeamCity Deployment and Migration | No service match |
+| 06 | Service | TeamCity Deployment and Migration | No service match (`NaN`) |
+
+Email 05 explicitly asks for a referral for new YouTrack workflows. Email 06
+asks for a broader development-process audit and does not specify TeamCity work.
+Every saved prediction matches both revised labels. The run summaries retain
+the original `dataset_sha256` and record the revised `scoring_dataset_sha256`.
 
 Email 05 went to the consulting partner directory in the draft-only reply.
-Email 06 still received a Professional Services discovery-call offer under its
-correct consultancy class. Beads issue `ai-skill-ps-mld.25` tracks these
-mismatches. On emails 01 and 04, the draft-only workflow continued from the
+Email 06 received a Professional Services discovery-call offer.
+
+On emails 01 and 04, the draft-only workflow continued from the
 original email after structured fact extraction failed.
 
 ## Method

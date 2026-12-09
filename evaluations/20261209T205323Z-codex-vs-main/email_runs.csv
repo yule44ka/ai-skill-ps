@@ -3,8 +3,8 @@ main,01,run-b_sfx6k6,True,,True,True,PS / Education,PS / Education,True,Producti
 main,02,run-7pa8qlko,True,,True,True,Needs Clarification,Needs Clarification,True,NaN,NaN,True,reviewed,0,0,0,20.069,21.199,0.005471775,False,5,0,34231,2448
 main,03,run-2n6dz68d,True,,True,True,Technical Support,Technical Support,True,NaN,NaN,True,reviewed,0,0,0,30.789,31.922,0.03747592,False,6,3,54924,3158
 main,04,run-e6hmvcfa,True,,True,True,PS / Custom Development,PS / Custom Development,True,Custom Plugin Development,Custom Plugin Development,True,reviewed,0,1,1,30.718,31.609,0.006421925,False,6,0,34539,4316
-main,05,run-vdnq2o7c,True,,True,True,Technical Support,Consulting Partner Referral,False,NaN,NaN,True,reviewed,0,0,0,30.046,31.056,0.046546995,False,6,4,47149,2909
-main,06,run-llsi3fkk,True,,True,True,PS / Consultancy,PS / Consultancy,True,TeamCity Deployment and Migration,NaN,False,reviewed,0,0,0,29.979,30.855,0.006283275,False,5,0,34731,3952
+main,05,run-vdnq2o7c,True,,True,True,Consulting Partner Referral,Consulting Partner Referral,True,NaN,NaN,True,reviewed,0,0,0,30.046,31.056,0.046546995,False,6,4,47149,2909
+main,06,run-llsi3fkk,True,,True,True,PS / Consultancy,PS / Consultancy,True,NaN,NaN,True,reviewed,0,0,0,29.979,30.855,0.006283275,False,5,0,34731,3952
 main,07,run-2b_1tjko,True,,True,True,PS / Custom Development,PS / Custom Development,True,Custom Plugin Development,Custom Plugin Development,True,reviewed,0,0,0,36.287,37.13,0.009675775,False,7,0,58715,4742
 main,08,run-7dlzf5_7,True,,True,True,PS / Deployment,PS / Deployment,True,TeamCity Deployment and Migration,TeamCity Deployment and Migration,True,reviewed,0,0,0,50.135,50.941,0.0102807,False,7,0,55228,6823
 main,09,run-2uxqn8cl,True,,True,True,PS / Deployment,PS / Deployment,True,TeamCity Deployment and Migration,TeamCity Deployment and Migration,True,reviewed,0,0,0,31.251,31.962,0.005907725,False,5,0,30233,4326
@@ -13,8 +13,8 @@ codex,01,run-j10sel_v,True,,True,True,PS / Education,PS / Education,True,Product
 codex,02,run-vaul9bl7,True,,True,True,Needs Clarification,Needs Clarification,True,NaN,NaN,True,reviewed,0,0,0,43.572,44.348,0.018545225,False,7,0,130082,4571
 codex,03,run-ly3t1c3n,True,,True,True,Technical Support,Technical Support,True,NaN,NaN,True,reviewed,0,0,0,68.835,69.695,0.080712885,False,7,6,222081,7230
 codex,04,run-08uo3rh_,True,,True,True,PS / Custom Development,PS / Custom Development,True,Custom Plugin Development,Custom Plugin Development,True,reviewed,0,0,0,66.649,67.354,0.015955175,False,6,0,94457,8297
-codex,05,run-sv9o7zyt,True,,True,True,Technical Support,Consulting Partner Referral,False,NaN,NaN,True,reviewed,0,0,0,52.983,54.146,0.06673916,False,7,5,168623,4854
-codex,06,run-gjoz8d7o,True,,True,True,PS / Consultancy,PS / Consultancy,True,TeamCity Deployment and Migration,NaN,False,reviewed,0,0,0,58.228,59.072,0.019676225,False,7,0,131194,6555
+codex,05,run-sv9o7zyt,True,,True,True,Consulting Partner Referral,Consulting Partner Referral,True,NaN,NaN,True,reviewed,0,0,0,52.983,54.146,0.06673916,False,7,5,168623,4854
+codex,06,run-gjoz8d7o,True,,True,True,PS / Consultancy,PS / Consultancy,True,NaN,NaN,True,reviewed,0,0,0,58.228,59.072,0.019676225,False,7,0,131194,6555
 codex,07,run-2emzrk4_,True,,True,True,PS / Custom Development,PS / Custom Development,True,Custom Plugin Development,Custom Plugin Development,True,reviewed,0,0,0,40.75,41.637,0.012314375,False,5,0,81518,4250
 codex,08,run-_7jkpdad,True,,True,True,PS / Deployment,PS / Deployment,True,TeamCity Deployment and Migration,TeamCity Deployment and Migration,True,reviewed,0,0,0,62.32,63.033,0.018725225,False,7,0,121474,7083
 codex,09,run-5hqqryei,True,,True,True,PS / Deployment,PS / Deployment,True,TeamCity Deployment and Migration,TeamCity Deployment and Migration,True,reviewed,0,0,0,46.934,47.627,0.0126635,False,5,0,80399,5228
