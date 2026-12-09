@@ -49,6 +49,25 @@ The interface uses a Python HTTP server and a plain HTML, CSS, and JavaScript fr
 
 The request class and service matches appear as soon as classification finishes. **Original** and **English** let you view the available language copies. For an English request the app reuses the same text. Use **Edit reply** and **Sync languages** to save an edit and update the other copy. The interface also shows elapsed time, estimated API cost, and draft review notes. Reloading restores the current run and its saved reply. Select **Start over** to enter a new email or switch methods.
 
+### Screenshots
+
+The drafting workspace shows the service match, run metrics, and evidence highlights for a TeamCity migration request.
+
+![Agent workspace with the original TeamCity migration request and draft reply side by side](docs/screenshots/drafting-workspace.png)
+
+<details>
+<summary>View the evidence dialogs</summary>
+
+Selecting a highlight in the incoming email opens a comment with its sources and the original excerpt.
+
+![Incoming email evidence dialog with a company research comment, source links, and the original quote](docs/screenshots/incoming-email-evidence.png)
+
+Selecting a highlight in the draft shows the service reference and the excerpts that support the proposed follow-up.
+
+![Draft reply evidence dialog with the TeamCity service reference and supporting quotes](docs/screenshots/draft-reply-evidence.png)
+
+</details>
+
 ## Evaluation
 
 In the [latest recorded comparison](evaluations/20261209-draft-review/README.md), each mode processed the same 10 original `message_text` values once, using the same snapshot and model settings. The predictions were scored against the manual labels. Service exact match requires the entire set of predicted services to match, including empty sets for `NaN`. Joint exact match requires both the request class and service set to match.
