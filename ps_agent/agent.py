@@ -3,6 +3,7 @@
 import json
 import re
 import tempfile
+from functools import cached_property
 from pathlib import Path
 from typing import TypeVar
 
@@ -125,9 +126,12 @@ def save_json(destination: Path, value) -> None:
 class Run:
     def __init__(self, path: Path):
         self.path = path
-        self.client = OpenAI(timeout=90, max_retries=1)
         self.calls = []
         self.stage_number = 0
+
+    @cached_property
+    def client(self) -> OpenAI:
+        return OpenAI(timeout=90, max_retries=1)
 
     def save(self, name: str, value) -> None:
         save_json(self.path / f"{name}.json", value)
@@ -236,6 +240,16 @@ class Run:
                 "summary": response.output_text if sources else "",
                 "sources": list(sources.values())}
 
+    def json_object(self, instruction: str, data: dict, *, max_output_tokens: int) -> dict:
+        response = self.request(
+            self.client.responses.create,
+            **self.options(instruction, data),
+            text={"format": {"type": "json_object"}},
+            max_output_tokens=max_output_tokens,
+        )
+        self.record(response)
+        return json.loads(response.output_text)
+
     def extract_facts(self, validator, *, email: str = "", company: dict | None = None) -> tuple[dict, dict]:
         data = {"facts_schema": validator.schema}
         if company is None:
@@ -255,21 +269,16 @@ class Run:
             )
         source = company or {"summary": "", "sources": []}
         for _ in range(2):
-            response = self.request(
-                self.client.responses.create,
-                **self.options(
+            try:
+                payload = self.json_object(
                     'Return JSON as {"customer_request": {"facts": [...]}, '
                     '"company_fact_sources": {"fact_id": ["source URL"]}}. The customer_request '
                     "must follow facts_schema exactly. Give every fact a distinct ID. Omit offsets. "
                     f"{instructions}",
                     data,
-                ),
-                text={"format": {"type": "json_object"}},
-                max_output_tokens=6500,
-            )
-            try:
-                self.record(response)
-                return validate_facts(json.loads(response.output_text), validator, email, source)
+                    max_output_tokens=6500,
+                )
+                return validate_facts(payload, validator, email, source)
             except (ValueError, ValidationError) as error:
                 data["validation_feedback"] = (
                     error.message if isinstance(error, ValidationError) else str(error)

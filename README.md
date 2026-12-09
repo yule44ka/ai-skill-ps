@@ -138,3 +138,33 @@ Each run writes to a new Git-ignored directory under `.ps-agent-runs/`.
   may contain customer details. The agent produces drafts only.
 
 Run the agent tests with `.venv-llamaindex/bin/python -m unittest discover -s tests`.
+
+## Run the Codex email skill
+
+The [Professional Services email skill](.agents/skills/professional-services-email/SKILL.md)
+uses the same local knowledge base, labels, routing, email templates, and review
+stages. It runs headlessly with the Codex CLI, GPT-6 Luna, and medium reasoning.
+Install the agent's Python dependencies as above and make sure `codex` is on
+your PATH. Use a current CLI with support for `codex exec --ephemeral`.
+
+Set `CODEX_API_KEY` or `OPENAI_API_KEY` in your environment or in the repository's
+Git-ignored `.env`. You can reuse an existing local key file with `--env-file`.
+The runner supplies the key only to its isolated Codex processes. Your regular
+Codex app and terminal login keep their existing authentication and quota.
+These runs use API billing. See [Codex authentication for automation](https://developers.openai.com/codex/noninteractive#authenticate-in-automation).
+
+```bash
+.venv-llamaindex/bin/python -m ps_agent --codex /path/to/email.txt
+```
+
+Use `-` for standard input. The existing `--subject` and `--company` options
+also work with `--codex`. The latter accepts a public company name or bare
+domain. Codex uses live web search for public company and generic referral
+topics. If it returns no verifiable source, the runner uses the original
+agent's cited web search with the same API key. The email text is submitted to
+the OpenAI API for classification and drafting.
+
+The terminal prints the request class and service matches as soon as the
+classification file is saved. The reply appears after review and the same run
+folder holds the original and English copies, evidence, and trace. The agent
+produces a draft only.
