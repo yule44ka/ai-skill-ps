@@ -40,7 +40,11 @@ ROUTE_GUIDANCE = {
         "Briefly describe each selected service and tie it to the customer's goal. "
         "Ask about missing information that would change the scope or recommendation. "
         "Offer a free discovery call with Professional Services specialists and ask "
-        "for available times and time zone. If no specific service is established, "
+        "for available times and time zone. If the customer asks whom to talk to about the "
+        "engagement, name Professional Services and make replying to arrange that call the "
+        "contact path. A separate email address or request form is unnecessary unless the "
+        "customer asks for one. If they do, use only a channel and location explicitly "
+        "confirmed by the supplied sources. If no specific service is established, "
         "describe only what PS can help clarify."
     ),
     "clarification": (
@@ -53,7 +57,21 @@ ROUTE_GUIDANCE = {
         "is verified, omit the referral. Avoid implying any handoff has happened."
     ),
 }
+COMMERCIAL_GUIDANCE = (
+    "Acknowledge requests about quotes, invoices, payment, discounts, free work, or equity. "
+    "A price model, general terms, a customer request, or a template does not by itself "
+    "establish a service-specific commercial process. Use a source that explicitly supports "
+    "any commitment to prepare or send a quote, explain booking or payment steps, or discuss "
+    "pricing at a particular stage. If the evidence gives no process, acknowledge the request "
+    "and offer a supported next step, such as discussing it on the discovery call. "
+    "When the sources do not confirm free or equity-based work, say so without implying "
+    "either arrangement is available or promising when paid pricing will be discussed."
+)
 DRAFT_GUIDANCE = (
+    "Answer each explicit customer question directly when possible. When a customer asks "
+    "whether JetBrains can do the work or recommend someone, address direct help first and "
+    "then give the verified alternative. If direct help or a specific recommendation "
+    "is unconfirmed, say so plainly. Keep the customer's concrete requirements in view. "
     "Write the annotated working draft in English. Use the selected template, filling "
     "all placeholders. Address the customer by first "
     "name when known, or use 'Hi,' otherwise. Return the greeting on one line, then one "
@@ -68,6 +86,9 @@ DRAFT_GUIDANCE = (
     "source URL. Cite company data only if it materially supports the reply. The signature "
     "and subject are added separately. When review feedback is supplied, revise the previous "
     "draft to address it and regenerate the evidence for the updated statements. "
+    "Treat suggested wording as feedback. If it introduces an unsupported claim, "
+    "remove or qualify that claim and use a supported next step. Preserve earlier "
+    "corrections while resolving the latest review. "
     "Set highlight to null for most statements and all boilerplate. Pick up to four substantive "
     "details that benefit from an evidence popup. For each, set highlight to a short contiguous "
     "phrase copied exactly from its statement, usually one to five words. Highlight the product, "
@@ -382,7 +403,9 @@ def write_draft(run: Run, email: str, data: dict) -> Draft:
     link_guidance = NO_REPLY_LINKS if run.draft_only else DRAFT_LINK_GUIDANCE
     for _ in range(2):
         try:
-            draft = run.structured(Draft, f"{DRAFT_GUIDANCE}\n{link_guidance}", data)
+            draft = run.structured(
+                Draft, f"{DRAFT_GUIDANCE}\n{COMMERCIAL_GUIDANCE}\n{link_guidance}", data,
+            )
             if run.draft_only:
                 localized = draft.localized
                 fields = [draft.greeting, *(item.statement for item in draft.statements)]
@@ -674,8 +697,17 @@ def run_agent(
             "or overstated claims, wrong route or "
             "service fit, missing useful questions, missed discovery call on the PS route, "
             "and unverified referrals. Inspect the claim-level evidence and check that "
-            "the draft follows the template and acknowledges the customer's stated needs. "
-            f"{link_guidance} "
+            "the draft follows the template, acknowledges the stated needs, and answers each "
+            "explicit question, including requests for direct help and alternative channels. "
+            "A brief statement that the available information cannot confirm an option is "
+            "a valid answer when paired with a supported next step if one is available. "
+            "On the PS route, an invitation to reply to arrange a call with Professional "
+            "Services specialists answers who to talk to. If a separate channel is included, "
+            "verify both the channel and where the customer can find it. "
+            f"{COMMERCIAL_GUIDANCE} {link_guidance} "
+            "Check commercial commitments even if they appear in revision feedback. "
+            "Recommend a source-supported rewrite, or suggest removing the unsupported "
+            "commitment and keeping a supported next step. "
             "Report only material weaknesses. If the sources already support a rewrite, "
             "leave knowledge_queries empty and official_web_topic null. If more evidence "
             "is needed, give narrowly targeted local knowledge searches or one public "
@@ -691,7 +723,9 @@ def run_agent(
 
     review = optional_model_stage("review", lambda: review_draft(draft))
     review_points = review.weak_points if review else ["Automatic review was unavailable. Review this draft."]
-    if review and review.weak_points:
+    for _ in range(2):
+        if not review or not review.weak_points:
+            break
         if review.knowledge_queries:
             rechecked = run.stage("knowledge-recheck", lambda: kb.search(review.knowledge_queries))
             draft_data["sources"].extend(index_sources(rechecked))
@@ -709,12 +743,12 @@ def run_agent(
         revised = optional_model_stage("revision", lambda: write_draft(run, email, draft_data))
         if revised is None:
             review_points = ["The revision could not be completed. Review this earlier draft.", *review_points]
-        else:
-            draft = revised
-            second_review = optional_model_stage("revision-review", lambda: review_draft(draft))
-            review_points = second_review.weak_points if second_review else [
-                "Automatic review of the revised draft was unavailable. Review this draft."
-            ]
+            break
+        draft = revised
+        review = optional_model_stage("revision-review", lambda: review_draft(draft))
+        review_points = review.weak_points if review else [
+            "Automatic review of the revised draft was unavailable. Review this draft."
+        ]
 
     initial_quotes = [insight.quote for insight in assessment.insights]
     initial_quotes.extend(
